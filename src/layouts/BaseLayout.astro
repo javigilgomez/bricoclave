@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE, canonicalUrl, clusters, tools } from '../config/site';
 import JsonLd from '../components/JsonLd.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
 interface Props {
   title: string;
@@ -79,6 +80,7 @@ const websiteLd = {
     />
     <JsonLd data={websiteLd} />
     {jsonLd && <JsonLd data={jsonLd} />}
+    <GoogleAnalytics />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>

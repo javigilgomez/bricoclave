@@ -3,65 +3,70 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import EcosystemDiagram from '../../components/EcosystemDiagram.astro';
 import AmazonCta from '../../components/AmazonCta.astro';
+import { SITE } from '../../config/site';
 import { breadcrumbLd } from '../../lib/schema';
 
-const path = '/herramientas-bateria/';
 const crumbs = [
   { href: '/', label: 'Inicio' },
-  { href: path, label: 'Herramientas a batería' },
+  { href: '/herramientas-bateria/', label: 'Herramientas a batería' },
 ];
 ---
 
 <BaseLayout
-  title="Herramientas a batería 18V y 20V"
-  description="Ecosistemas de batería 18V y 20V en España: Makita LXT, Bosch Professional, Power for All, DeWalt XR y Einhell. Compatibilidad real, sin mezclar carriles."
-  path={path}
+  title="Herramientas a batería 18V y 20V en España"
+  description="Taladros percutores 18V y compatibilidad real de baterías en Makita LXT, Bosch Professional, DeWalt XR y Einhell Power X-Change."
+  path="/herramientas-bateria/"
   jsonLd={breadcrumbLd(crumbs)}
 >
   <Breadcrumbs items={crumbs} />
-  <p class="kicker">Clúster 01 · 18 V / 20 V</p>
-  <h1>El voltaje no es la compatibilidad</h1>
+  <p class="kicker">Área 01 · herramientas a batería</p>
+  <h1>Herramientas a batería 18V / 20V</h1>
   <p class="dek">
-    En el lineal pone 18 V o 20 V y parece que todo es lo mismo. No lo es. El
-    patín, los contactos y la electrónica del pack cambian de marca. Si ya
-    tienes baterías, el primer ahorro es no cambiar de sistema.
+    Taladros percutores, atornilladores y plataformas de litio de 18 V nominales.
+    Antes de elegir máquina, conviene fijar en qué carril de baterías vas a trabajar.
   </p>
   <p class="meta-row">
-    <span>Revisado: diciembre 2026</span>
+    <span>Revisado: {SITE.reviewedLabel}</span>
     <span>España · Li-ion 18 V nominal</span>
   </p>
 
   <div class="prose">
     <p>
-      «20 V MAX» en DeWalt y «18 V» en Makita describen, en la práctica, el
-      mismo tipo de pack de cinco celdas: unos 18 V nominales y cerca de 20–21 V
-      a plena carga. Eso no autoriza a cruzar baterías. Un cargador Makita no
-      lee un pack DeWalt, y un adaptador de terceros se salta protecciones que
-      el fabricante no ha homologado.
+      «20 V MAX» en DeWalt y «18 V» en Makita describen el mismo pack de cinco
+      celdas en serie: unos 18 V nominales y alrededor de 20–21 V a plena carga.
+      Esa coincidencia eléctrica no permite intercambiar packs: cada fabricante
+      usa su propio carril mecánico y su electrónica de corte por descarga.
     </p>
     <p>
-      Hay una trampa extra con Bosch: la gama azul Professional (AMPShare) y la
-      verde Power for All son dos mundos. Las dos dicen 18 V. Ninguna batería
-      verde entra en una herramienta azul, ni al revés.
+      Con Bosch ocurre un tropiezo frecuente: la gama azul Professional (AMPShare)
+      y la verde Power for All comparten etiqueta 18 V, pero sus zapatas y
+      cargadores son incompatibles entre sí.
     </p>
   </div>
 
   <EcosystemDiagram />
 
-  <h2>Por dónde empezar</h2>
+  <h2>Guías y utilidades de esta área</h2>
   <div class="cluster-index">
-    <a class="cluster-row" href="/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/">
+    <a class="cluster-row" href="/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/">
       <span class="cluster-code">01</span>
       <span>
+        <p class="cluster-title">Mejores taladros percutores 18V para ladrillo y hormigón</p>
+        <p>Comparativa de par (Nm), percusión (ipm) y portabrocas de 13 mm en Makita, Bosch, DeWalt y Einhell.</p>
+      </span>
+    </a>
+    <a class="cluster-row" href="/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/">
+      <span class="cluster-code">02</span>
+      <span>
         <p class="cluster-title">Compatibilidad de baterías 18V</p>
-        <p>Tabla de plataformas, alianzas y lo que un adaptador no arregla.</p>
+        <p>Matriz de plataformas, alianzas oficiales y qué falla con los adaptadores de terceros.</p>
       </span>
     </a>
     <a class="cluster-row" href="/herramientas/selector-ecosistema-18v/">
-      <span class="cluster-code">02</span>
+      <span class="cluster-code">03</span>
       <span>
-        <p class="cluster-title">Selector de ecosistema</p>
-        <p>Uso, presupuesto y herramientas prioritarias. A veces la respuesta es no comprar.</p>
+        <p class="cluster-title">Selector de ecosistema 18V / 20V</p>
+        <p>Cruza uso, presupuesto y herramientas previas para decidir plataforma o seguir con cable.</p>
       </span>
     </a>
   </div>
@@ -69,15 +74,16 @@ const crumbs = [
   <h2>Cuándo no hace falta un kit nuevo</h2>
   <div class="prose">
     <p>
-      Si taladras ladrillo hueco cuatro veces al año y ya tienes un taladro con
-      cable que funciona, una plataforma 18 V no te va a cambiar la vida. El
-      salto tiene sentido cuando odias el cable, cuando trabajas en altura o
-      cuando ya vas a amortizar dos o tres máquinas con las mismas baterías.
+      Para colgar cuatro cuadros al año en tabique de ladrillo hueco, un taladro
+      con cable que ya funcione en casa cumple sin mantener baterías paradas en
+      el trastero. El salto a 18 V compensa cuando montas muebles a menudo,
+      trabajas en escalera o vas a compartir dos packs entre varias máquinas.
     </p>
   </div>
 
   <AmazonCta
-    query="bateria 18V herramienta"
-    range="baterías sueltas y kits de inicio, según plataforma"
+    asinOrQuery="B0CD1279QD"
+    label="Ver Makita DHP484RFJ 18V en Amazon.es"
+    range="Makita DHP484RFJ · Brushless 18V LXT, 54 Nm, portabrocas metálico 13 mm"
   />
 </BaseLayout>

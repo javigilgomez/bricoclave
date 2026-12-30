@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, amazonProductUrl } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/';
+const title = 'Mejores taladros percutores 18V sin cable para pared de ladrillo y hormigón en España';
+const description =
+  'Comparativa técnica de taladros percutores 18V (Makita, Bosch Professional, DeWalt y Einhell) para ladrillo hueco doble, macizo y hormigón en vivienda española.';
+
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: '/herramientas-bateria/', label: 'Herramientas a batería' },
+  { href: path, label: 'Taladros percutores 18V' },
+];
+
+const models = [
+  {
+    name: 'Makita DHP484RFJ',
+    platform: 'Makita LXT 18V',
+    motor: 'Sin escobillas (brushless)',
+    torque: '54 Nm duro / 30 Nm blando',
+    impacts: '0–30.000 ipm',
+    chuck: 'Metálico 13 mm',
+    kit: 'Kit con baterías 3,0 Ah y Makpac',
+    fit: 'Equilibrio entre peso, cabezal compacto y resistencia en ladrillo macizo',
+    asin: 'B0CD1279QD',
+  },
+  {
+    name: 'Bosch Professional GSB 18V-28',
+    platform: 'Bosch Pro 18V (AMPShare)',
+    motor: 'Con escobillas (engranaje metálico)',
+    torque: '63 Nm duro / 28 Nm blando',
+    impacts: 'Hasta 28.500 ipm',
+    chuck: 'Metálico 13 mm',
+    kit: 'Kit 2 baterías 3,0 Ah y maletín',
+    fit: 'Par alto y portabrocas robusto para reforma doméstica continuada',
+    asin: 'B09BG48VF9',
+  },
+  {
+    name: 'DeWalt DCD778D2T-QW',
+    platform: 'DeWalt XR 18V',
+    motor: 'Sin escobillas (brushless)',
+    torque: '65 Nm duro / 26 Nm blando',
+    impacts: 'Hasta 29.750 ipm',
+    chuck: '13 mm monomanguito',
+    kit: 'Kit 2 baterías 2,0 Ah y maletín TSTAK',
+    fit: 'Entrada brushless completa para piso con tabique de ladrillo y carpintería',
+    asin: 'B07CSQX2P4',
+  },
+  {
+    name: 'Bosch Professional GSB 18V-90 C',
+    platform: 'Bosch Pro 18V (AMPShare)',
+    motor: 'Sin escobillas (brushless)',
+    torque: '64 Nm duro / 36 Nm blando',
+    impacts: 'Hasta 29.500 ipm',
+    chuck: 'Metálico Röhm 13 mm',
+    kit: 'Solo herramienta (sin batería ni cargador)',
+    fit: 'Ampliación si ya tienes baterías Bosch azul; cabezal de 175 mm y KickBack Control',
+    asin: 'B0BC99HFWV',
+  },
+  {
+    name: 'Einhell TE-CD 18/48 Li-i',
+    platform: 'Einhell Power X-Change 18V',
+    motor: 'Con escobillas',
+    torque: '48 Nm',
+    impacts: 'Hasta 24.000 ipm',
+    chuck: '13 mm',
+    kit: 'Kit con batería 2,5 Ah y cargador',
+    fit: 'Uso doméstico ocasional en pladur, ladrillo hueco doble y montaje de muebles',
+    asin: 'B08K5BDNZY',
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Puede un taladro percutor 18V perforar un pilar de hormigón armado en un piso español?',
+    a: 'Para un taco puntual de 6 mm con broca de widia nueva y paciencia, un 18V de 54–65 Nm puede entrar si el hormigón no es muy viejo ni topas con ferralla. Para brocas de 8–10 mm, techos de vigueta pretensada o varios agujeros seguidos, un percutor mecánico de portabrocas 13 mm patina y quema la punta: ahí hace falta un martillo SDS-Plus.',
+  },
+  {
+    q: '¿Qué diferencia real hay entre 48 Nm y 65 Nm en casa?',
+    a: 'En ladrillo hueco casi no la notas porque perforas en segunda velocidad con poco par y altas revoluciones. Los 60–65 Nm se notan al meter tirafondos largos en madera, pasar coronas en tablero o apretar tornillería pesada en estructuras de pérgola sin que salte el embrague.',
+  },
+  {
+    q: '¿Conviene activar la percusión en ladrillo hueco doble?',
+    a: 'No al empezar. En ladrillo hueco español, la percusión desde el primer milímetro suele reventar la pared interior del tabique y deja el agujero holgado para el taco. Empieza sin percusión hasta atravesar el yeso y la primera cara; actívala solo si encuentras mortero duro o ladrillo macizo.',
+  },
+  {
+    q: '¿Qué capacidad de batería merece la pena en un kit 18V: 2,0 Ah o 3,0–5,0 Ah?',
+    a: 'Con 2,0 Ah el taladro pesa menos y resulta cómodo para atornillar en altura o montar armarios. Si vas a taladrar mampostería con brocas de 8 mm o usar sierra/amoladora en el mismo carril, las baterías de 3,0 a 5,0 Ah mantienen mejor la tensión bajo carga y sufren menos caídas térmicas.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  image="/images/guia-taladros.jpg"
+  type="article"
+  jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Herramientas a batería · Guía técnica</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      En una vivienda española conviven tabiques de ladrillo hueco doble de 7 cm,
+      muros medianeros de ladrillo macizo y pilares de hormigón vibrado. Elegir
+      taladro percutor 18V por los vatios del anuncio suele acabar en brocas
+      quemadas o en una máquina más pesada de lo necesario.
+    </p>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>18V Li-ion · portabrocas 13 mm · España</span>
+    </p>
+    <figure class="article-cover">
+      <img
+        src="/images/guia-taladros.jpg"
+        alt="Taladro percutor 18V sin cable con batería de litio y juego de brocas de widia sobre banco de taller"
+        width="1152"
+        height="864"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>
+        Portabrocas de 13 mm, selector de dos velocidades y par entre 48 y 65 Nm: el rango práctico para mampostería doméstica y carpintería.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="lead">
+        Un taladro percutor a batería funciona mediante dos discos dentados que
+        vibran al girar la broca (percusión mecánica, medida en impactos por
+        minuto o <em>ipm</em>). Sirve para entrar en yeso, ladrillo hueco,
+        ladrillo perforado y mortero de cemento. Cuando el muro es de hormigón
+        armado antiguo, esa vibración pierde eficacia frente al pistón neumático
+        de un martillo SDS-Plus.
+      </p>
+      <p>
+        Antes de decidir modelo, comprueba si ya tienes cargador y baterías de
+        alguna plataforma en casa. Puedes cruzar compatibilidades en nuestra{' '}
+        <a href="/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/">
+          guía de baterías 18V
+        </a>{' '}
+        o filtrar tu caso en el{' '}
+        <a href="/herramientas/selector-ecosistema-18v/">
+          selector de ecosistema 18V / 20V
+        </a>.
+      </p>
+    </div>
+
+    <h2>Comparativa técnica de 5 taladros percutores 18V</h2>
+    <p class="prose">
+      Todos admiten broca cilíndrica de hasta 13 mm y trabajan con dos
+      velocidades mecánicas (primera para par alto al atornillar; segunda para
+      perforar rápido en pared o madera). Comprueba precio actual y stock en la
+      ficha de Amazon.es.
+    </p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Plataforma</th>
+            <th>Par máx.</th>
+            <th>Percusión</th>
+            <th>Portabrocas</th>
+            <th>Formato</th>
+            <th>Ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            models.map((m) => (
+              <tr>
+                <td><strong>{m.name}</strong></td>
+                <td>{m.platform}</td>
+                <td class="num">{m.torque}</td>
+                <td class="num">{m.impacts}</td>
+                <td>{m.chuck}</td>
+                <td>{m.kit}</td>
+                <td>
+                  <a
+                    href={amazonProductUrl(m.asin)}
+                    target="_blank"
+                    rel={SITE.amazonRel}
+                  >
+                    Ver en Amazon.es
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo responde cada pared habitual en España</h2>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Tipo de pared</th>
+            <th>Ajuste recomendado</th>
+            <th>Broca y límite práctico en 18V</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pladur / cartón yeso</td>
+            <td>Sin percusión, velocidad 2</td>
+            <td>Broca de madera o metal 6–8 mm; mejor controlar el par para no desgarrar el cartón.</td>
+          </tr>
+          <tr>
+            <td>Ladrillo hueco doble (tabique interior)</td>
+            <td>Sin percusión al entrar; percusión suave solo en mortero</td>
+            <td>Widia o multimaterial 6–8 mm. Cualquier 18V de 48 Nm cumple si la broca corta bien.</td>
+          </tr>
+          <tr>
+            <td>Ladrillo macizo / perforado (muro de carga o fachada)</td>
+            <td>Con percusión, velocidad 2 (25.000–30.000 ipm)</td>
+            <td>Widia buena de 6–10 mm. Aquí se nota el portabrocas metálico de 13 mm y el motor brushless.</td>
+          </tr>
+          <tr>
+            <td>Hormigón vibrado / pilar / vigueta</td>
+            <td>Percusión a tope solo para 1–2 tacos de 6 mm</td>
+            <td>A partir de 8 mm o más de 4 agujeros seguidos, un taladro 18V convencional se queda corto: pasa a SDS-Plus.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Dónde encaja cada modelo en el taller</h2>
+    <div class="prose">
+      <p>
+        <strong>Makita DHP484RFJ (54 Nm, brushless, LXT 18V):</strong> cabezal
+        compacto con carcasa de engranajes en aluminio y portabrocas metálico de
+        13 mm. Con 30.000 ipm va suelto en ladrillo macizo y, al compartir el
+        carril LXT, permite ampliar después a sierra de calar, amoladora o
+        atornillador de impacto sin repetir cargador.
+      </p>
+      <p>
+        <strong>Bosch Professional GSB 18V-28 (63 Nm, AMPShare):</strong> aunque
+        lleva motor con escobillas, monta portabrocas totalmente metálico y un
+        par duro de 63 Nm que aguanta bien el trato en reforma doméstica. El kit
+        con dos baterías de 3,0 Ah da autonomía real para instalar cortinas,
+        muebles altos de cocina y baldas pesadas en una misma jornada.
+      </p>
+      <p>
+        <strong>DeWalt DCD778D2T-QW (65 Nm, brushless, XR 18V):</strong> combina
+        motor sin escobillas, 65 Nm de par y maletín TSTAK apilable con dos
+        baterías de 2,0 Ah. Es cómodo por equilibrio en mano para montar muebles
+        y taladrar ladrillo hueco o macizo de 6–8 mm; para coronas grandes o
+        sesiones largas de mampostería conviene añadir más adelante un pack de
+        4,0 o 5,0 Ah.
+      </p>
+      <p>
+        <strong>Bosch Professional GSB 18V-90 C (64 Nm, solo herramienta):</strong>{' '}
+        tiene sentido únicamente si ya posees baterías y cargador Bosch azul
+        18V. A cambio del formato sin baterías, ganas un cuerpo muy corto (175
+        mm) para trabajar dentro de armarios, portabrocas metálico Röhm y
+        embrague electrónico KickBack Control que corta el giro si la broca se
+        engancha en un nudo o ferralla.
+      </p>
+      <p>
+        <strong>Einhell TE-CD 18/48 Li-i (48 Nm, Power X-Change):</strong> es la
+        entrada razonable cuando el presupuesto manda y el uso se limita a
+        colgar accesorios de baño, cuadros, estanterías en ladrillo hueco y
+        bricolaje de fin de semana. Su par de 48 Nm y 24.000 ipm cumplen en
+        tabiquería; en ladrillo macizo duro o tirafondos de 100 mm se fatiga
+        antes que los modelos de 60+ Nm.
+      </p>
+    </div>
+
+    <section class="costly">
+      <h2>Errores frecuentes al comprar un percutor 18V</h2>
+      <ul>
+        <li>
+          Fijarse solo en el par máximo en Nm y pasar por alto el portabrocas:
+          un mandril de plástico de 10 mm afloja las brocas de widia en cuanto
+          entra la percusión.
+        </li>
+        <li>
+          Usar brocas de hormigón baratas de maletín promocional. Una broca
+          multimaterial o de widia afilada de 6 € hace más diferencia en pared
+          española que subir 15 Nm en la máquina.
+        </li>
+        <li>
+          Comprar un modelo «Solo» (sin batería ni cargador) por impulso porque
+          parece más económico en el listado y descubrir al abrir la caja que
+          necesitas otros 70–100 € en pack y cargador.
+        </li>
+        <li>
+          Taladrar ladrillo hueco con la percusión al máximo desde el primer
+          instante: agranda el agujero en el yeso y obliga a meter taco químico
+          o subir de diámetro.
+        </li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Cuándo NO comprar un taladro percutor 18V</h2>
+      <div class="prose">
+        <p>
+          Un taladro percutor 18V con portabrocas de 13 mm es una herramienta
+          polivalente, pero tiene dos fronteras muy claras donde conviene parar
+          antes de comprar:
+        </p>
+        <ul>
+          <li>
+            <strong>Si vas a perforar hormigón armado de forma habitual</strong>{' '}
+            (techos de vigueta, pilares, soportes de televisor grande o toldos
+            con taco metálico de 10–12 mm): el percutor mecánico de un 18V
+            depende de que empujes con el cuerpo y sobrecalienta la broca en
+            segundos. En ese escenario rinde mucho más un martillo perforador
+            electroneumático SDS-Plus con cable de 2,5–2,7 J, como el{' '}
+            <a
+              href={amazonProductUrl('B01LDZYOEI')}
+              target="_blank"
+              rel={SITE.amazonRel}
+            >
+              Bosch Professional GBH 2-26 (SDS-Plus, 830 W)
+            </a>, que entra en hormigón casi sin apretar.
+          </li>
+          <li>
+            <strong>Si solo montas muebles en kit y atornillas madera o pladur:</strong>{' '}
+            el mecanismo de percusión añade peso en el morro y algo de holgura
+            axial en el portabrocas. Un atornillador 12V o 18V sin percusión es
+            más ligero y preciso para carpintería.
+          </li>
+          <li>
+            <strong>Si ya tienes un taladro con cable sano para cuatro agujeros al año:</strong>{' '}
+            las baterías de litio almacenadas meses en un trastero se degradan
+            igual. Si el cable no te estorba en tu piso, guarda el presupuesto
+            para buenas brocas y tacos Fischer Duopower.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>Fichas verificadas en Amazon.es</h2>
+    <p class="prose">
+      Consulta el precio actualizado, el contenido exacto del maletín y la
+      disponibilidad directamente en cada ficha:
+    </p>
+    <AmazonCta
+      asinOrQuery="B0CD1279QD"
+      label="Ver Makita DHP484RFJ en Amazon.es"
+      range="Makita DHP484RFJ · 18V LXT Brushless, 54 Nm, 30.000 ipm, baterías 3,0 Ah"
+    />
+    <AmazonCta
+      asinOrQuery="B09BG48VF9"
+      label="Ver Bosch Professional GSB 18V-28 en Amazon.es"
+      range="Bosch Professional GSB 18V-28 · 18V AMPShare, 63 Nm, 2 baterías 3,0 Ah"
+    />
+    <AmazonCta
+      asinOrQuery="B07CSQX2P4"
+      label="Ver DeWalt DCD778D2T-QW en Amazon.es"
+      range="DeWalt DCD778D2T-QW · 18V XR Brushless, 65 Nm, 2 baterías 2,0 Ah + TSTAK"
+    />
+    <AmazonCta
+      asinOrQuery="B0BC99HFWV"
+      label="Ver Bosch Professional GSB 18V-90 C en Amazon.es"
+      range="Bosch Professional GSB 18V-90 C · 18V Brushless, 64 Nm, solo herramienta"
+    />
+    <AmazonCta
+      asinOrQuery="B08K5BDNZY"
+      label="Ver Einhell TE-CD 18/48 Li-i en Amazon.es"
+      range="Einhell TE-CD 18/48 Li-i · 18V Power X-Change, 48 Nm, batería 2,5 Ah + cargador"
+    />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

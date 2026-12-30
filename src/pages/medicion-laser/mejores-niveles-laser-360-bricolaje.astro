@@ -45,11 +45,12 @@ const faqs = [
 >
   <Breadcrumbs items={crumbs} />
   <article>
-    <p class="kicker">Guía pilar · medición láser</p>
+    <p class="kicker">Medición láser · Guía técnica</p>
     <h1>{title}</h1>
     <p class="dek">
-      El láser no corrige un suelo. Te enseña la línea. Si la base está mal
-      o el aparato no se autonivela, la línea miente con mucha limpieza.
+      Un nivel láser proyecta una referencia continua en milímetros por metro
+      solo mientras el péndulo autonivelante trabaja dentro de su margen de
+      inclinación y descansa sobre un apoyo firme.
     </p>
     <p class="meta-row">
       <span>Revisado: {SITE.reviewedLabel}</span>
@@ -158,19 +159,21 @@ const faqs = [
       </table>
     </div>
 
-    <h2>Pros y contras</h2>
+    <h2>Cuándo elegir líneas cruzadas y cuándo un 360°</h2>
     <div class="prose">
       <p>
-        <strong>Láser cruzado.</strong> Pros: barato, ligero, suficiente para
-        un paño. Contras: vas girando el aparato o marcando a tramos.
+        Un láser de líneas cruzadas (una horizontal y una vertical en un solo
+        paño) pesa poco, cabe en cualquier caja de herramientas y basta para
+        colgar muebles altos de cocina, cuadros o una hilera de estanterías.
+        Cuando alicatas un baño completo, montas un falso techo de pladur o
+        trasladas la misma cota por las cuatro paredes de una habitación, el
+        plano continuo de 360° evita mover el trípode y acumular errores de
+        empalme.
       </p>
       <p>
-        <strong>Láser 360.</strong> Pros: una horizontal continua alrededor.
-        Contras: más caro, más sensible a la base y al golpe.
-      </p>
-      <p>
-        <strong>Haz verde.</strong> Pros: se ve mejor. Contras: más consumo y
-        el mismo error si el trípode cojea.
+        El diodo verde se distingue mucho mejor a plena luz interior que el
+        rojo, a costa de vaciar antes las pilas o la batería; eso sí, ninguna
+        óptica compensa un trípode barato que se mueve al rozarlo.
       </p>
     </div>
 
@@ -185,22 +188,16 @@ const faqs = [
     </section>
 
     <section class="discard">
-      <h2>Qué descartamos y por qué</h2>
-      <ul>
-        <li>
-          <strong>Láseres sin precisión declarada en mm/m.</strong> Si la ficha
-          solo dice «alta precisión», no hay nada que comparar.
-        </li>
-        <li>
-          <strong>Aparatos sin autonivelación ni modo manual bloqueable</strong>
-          cuando el anuncio los vende como nivel. Una línea libre no es una
-          cota.
-        </li>
-        <li>
-          <strong>Kits con mil accesorios y un láser mediocre.</strong> El
-          trípode decente importa más que el maletín.
-        </li>
-      </ul>
+      <h2>Qué dejamos fuera</h2>
+      <div class="prose">
+        <p>
+          No incluimos aparatos que omiten la tolerancia en mm/m (por ejemplo
+          ±0,3 o ±0,4 mm/m) ni proyectores sin péndulo autonivelante con aviso de
+          fuera de rango. Tampoco compensan los lotes con gafas de plástico y
+          diez accesorios de relleno si el trípode incluido baila al girar el
+          cabezal.
+        </p>
+      </div>
     </section>
 
     <h2>Cuándo no comprar</h2>

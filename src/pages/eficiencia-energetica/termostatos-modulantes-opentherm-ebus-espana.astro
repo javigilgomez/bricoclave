@@ -45,7 +45,7 @@ const faqs = [
 >
   <Breadcrumbs items={crumbs} />
   <article>
-    <p class="kicker">Guía pilar · eficiencia energética</p>
+    <p class="kicker">Eficiencia energética · Guía técnica</p>
     <h1>{title}</h1>
     <p class="dek">
       El wifi es lo de menos. Lo que cambia el comportamiento de la caldera
@@ -63,10 +63,11 @@ const faqs = [
 
     <div class="prose">
       <p class="lead">
-        En una caldera de condensación interesa que el agua de retorno vuelva
-        lo bastante fría como para condensar. Eso se favorece cuando la
-        máquina trabaja más rato a poca potencia, no cuando arranca a tope y
-        se para. Un termostato modulante existe para eso. Uno on/off no.
+        Una caldera de condensación aprovecha el calor latente de los humos
+        cuando el agua de retorno regresa por debajo de unos 55 °C. Un
+        termostato modulante reduce progresivamente la temperatura de impulsión
+        para mantener la casa estable a baja llama; un relé on/off se limita a
+        cortar y arrancar la caldera a la temperatura fija del panel frontal.
       </p>
     </div>
 
@@ -155,21 +156,22 @@ const faqs = [
       </table>
     </div>
 
-    <h2>Pros y contras</h2>
+    <h2>Qué tipo de termostato conviene según tu caldera</h2>
     <div class="prose">
       <p>
-        <strong>Termostato de la marca de la caldera.</strong> Pros: habla el
-        bus nativo y suele mostrar averías. Contras: menos libertad de app y,
-        a veces, más precio.
+        En calderas con bus propietario (eBUS en Vaillant o Saunier Duval, EMS
+        en Junkers/Bosch), el termostato de la propia marca garantiza modulación
+        completa y lectura de códigos de avería, aunque sus aplicaciones móviles
+        suelen ser más cerradas que las de terceros.
       </p>
       <p>
-        <strong>Universal OpenTherm.</strong> Pros: si tu caldera lo admite,
-        modulas sin casarte con un solo fabricante. Contras: inútil como
-        modulante en eBUS puro.
-      </p>
-      <p>
-        <strong>Wifi on/off.</strong> Pros: programación y control remoto en
-        calderas antiguas. Contras: no convierte una caldera en modulante.
+        Si tu caldera soporta OpenTherm nativo (habitual en Baxi, Ferroli o
+        Ariston según gama), un termostato universal OpenTherm te permite
+        modular la llama y mantener compatibilidad si cambias de caldera en el
+        futuro. En calderas atmosféricas o antiguas que solo traen borna de
+        contacto seco, un cronotermostato wifi on/off sirve para programar
+        horarios desde el móvil, asumiendo que la potencia de llama la seguirás
+        ajustando en la ruleta de la caldera.
       </p>
     </div>
 
@@ -184,22 +186,22 @@ const faqs = [
     </section>
 
     <section class="discard">
-      <h2>Qué descartamos y por qué</h2>
-      <ul>
-        <li>
-          <strong>Termostatos que no declaran el protocolo</strong> y solo
-          prometen «ahorro del 30 %». Sin saber si modulan, el porcentaje es
-          publicidad.
-        </li>
-        <li>
-          <strong>Puentes caseros entre eBUS y OpenTherm</strong> que no sean
-          el módulo previsto por el fabricante. La caldera no es un Arduino.
-        </li>
-        <li>
-          <strong>Cambiar el termostato si la casa pierde calor por ventanas o radiadores descompensados.</strong>
-          Primero el edificio y el equilibrado. El control viene después.
-        </li>
-      </ul>
+      <h2>Qué conviene descartar</h2>
+      <div class="prose">
+        <p>
+          Descartamos termostatos que anuncian porcentajes fijos de ahorro en
+          gas sin especificar en la ficha técnica si trabajan por contacto seco
+          o mediante OpenTherm/eBUS. También evitamos pasarelas o adaptadores no
+          homologados entre eBUS y OpenTherm: pueden bloquear la placa de la
+          caldera.
+        </p>
+        <p>
+          Por último, si hay habitaciones heladas y otras a 24 °C o corrientes
+          claras por cajones de persiana, purgar y equilibrar detentores de
+          radiadores y sellar infiltraciones aporta mucho más que cambiar el
+          termostato del salón.
+        </p>
+      </div>
     </section>
 
     <h2>Cuándo no comprar</h2>

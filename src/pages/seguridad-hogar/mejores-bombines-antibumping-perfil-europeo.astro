@@ -40,6 +40,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
+  image="/images/guia-bombin.jpg"
   type="article"
   jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
 >
@@ -55,6 +56,10 @@ const faqs = [
       <span>Revisado: {SITE.reviewedLabel}</span>
       <span>EN 1303 · perfil europeo · cotas en mm</span>
     </p>
+    <figure class="article-cover">
+      <img src="/images/guia-bombin.jpg" alt="Bombín de perfil europeo en latón y níquel satinado con llaves de seguridad y regla milimetrada sobre pizarra" width="1152" height="864" fetchpriority="high" decoding="async" />
+      <figcaption>Perfil europeo: la medida exterior × interior (A×B en milímetros) y el ajuste al escudo pesan más que el marketing de la caja.</figcaption>
+    </figure>
 
     <div class="prose">
       <p class="lead">

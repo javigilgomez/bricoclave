@@ -42,6 +42,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
+  image="/images/guia-taladros.jpg"
   type="article"
   jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
 >
@@ -58,6 +59,10 @@ const faqs = [
       <span>Revisado: {SITE.reviewedLabel}</span>
       <span>Análisis de fichas y alianzas · sin ensayo de laboratorio propio</span>
     </p>
+    <figure class="article-cover">
+      <img src="/images/guia-taladros.jpg" alt="Taladro combinado brushless 18V con batería de litio y juego de brocas sobre banco de madera de taller" width="1152" height="864" fetchpriority="high" decoding="async" />
+      <figcaption>Mismo voltaje nominal (18V / 20V MAX), pero carriles mecánicos y electrónica de protección incompatibles entre marcas.</figcaption>
+    </figure>
 
     <div class="prose">
       <p class="lead">

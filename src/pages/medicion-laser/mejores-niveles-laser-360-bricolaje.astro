@@ -39,6 +39,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
+  image="/images/guia-laser.jpg"
   type="article"
   jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
 >
@@ -54,6 +55,10 @@ const faqs = [
       <span>Revisado: {SITE.reviewedLabel}</span>
       <span>mm/m · autonivelación · clase 2</span>
     </p>
+    <figure class="article-cover">
+      <img src="/images/guia-laser.jpg" alt="Nivel láser de líneas verdes sobre trípode proyectando planos horizontal y vertical en estancia en reforma" width="1152" height="864" fetchpriority="high" decoding="async" />
+      <figcaption>El haz verde mejora la visibilidad en interiores luminosos, pero la precisión real la marca la ficha en ±mm/m.</figcaption>
+    </figure>
 
     <div class="prose">
       <p class="lead">

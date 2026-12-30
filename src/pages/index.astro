@@ -18,107 +18,204 @@ const jsonLd = {
   title={`${SITE.name}: ${SITE.tagline}`}
   description="Guías técnicas de herramientas, seguridad y mejora del hogar en España. Compatibilidades, cotas en milímetros y criterio de compra sin humo."
   path="/"
+  image="/images/hero-taller.jpg"
   jsonLd={jsonLd}
 >
-  <section class="home-hero">
-    <div>
-      <p class="kicker">N.º 01 · Taller · {SITE.reviewedLabel}</p>
-      <h1>Mide, comprueba el carril y luego compra. Si hace falta.</h1>
-      <p class="dek">
-        BricoClave es un manual de consulta para reformas y mantenimiento en
-        España. Hablamos de baterías 18V que no se mezclan, de bombines que no
-        pueden asomar a la calle y de calderas que solo modulan si el termostato
-        habla su idioma.
-      </p>
+  <section slot="hero" class="workshop-hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img
+        src="/images/hero-taller.jpg"
+        alt=""
+        width="1280"
+        height="720"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="hero-scrim"></div>
     </div>
-    <aside class="hero-aside">
-      <h2>Antes de abrir Amazon</h2>
-      <p>
-        Si ya tienes tres baterías de una plataforma, quédate ahí. Si el bombín
-        actual abre bien y no asoma, no lo cambies por moda. Si tu caldera solo
-        admite on/off, un termostato «inteligente» no la va a hacer condensar
-        mejor por arte de magia.
-      </p>
-      <p>
-        <a href="/metodologia/">Cómo evaluamos, sin fingir un laboratorio</a>
-      </p>
-    </aside>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">MANUAL DE TALLER · ESPAÑA · {SITE.reviewedLabel.toUpperCase()}</span>
+        <h1>Mide, comprueba el carril y luego compra.</h1>
+        <p class="hero-lead">
+          Publicación técnica de ferretería, reformas y mantenimiento en España.
+          Baterías 18V que no se mezclan, bombines que no deben asomar a la calle
+          y calderas que solo modulan si el termostato habla su protocolo.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-amber" href="#guias-destacadas">Explorar guías técnicas</a>
+          <a class="btn-steel" href="#herramientas-banco">Calculadoras de banco</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-spec-bar">
+      <div class="wrap hero-spec-list">
+        <span>MEDIDAS EN MM</span>
+        <span>18V / 20V</span>
+        <span>NORMA EN 1303</span>
+        <span>OPENTHERM · eBUS</span>
+        <span>SIN PRECIOS INVENTADOS</span>
+      </div>
+    </div>
   </section>
 
-  <h2>Los cinco oficios de esta casa</h2>
-  <p class="prose">
-    Cada bloque tiene una guía pilar, tablas de especificación y lo que
-    descartamos. Empieza por el problema, no por el producto.
-  </p>
-  <div class="cluster-index">
-    {
-      clusters.map((cluster) => (
-        <a class="cluster-row" href={cluster.href}>
-          <span class="cluster-code">{cluster.code}</span>
-          <span>
-            <p class="cluster-title">{cluster.title}</p>
-            <p class="cluster-kicker">{cluster.kicker}</p>
-            <p>{cluster.summary}</p>
-          </span>
-        </a>
-      ))
-    }
+  <div slot="hero" class="disclosure-strip">
+    <div class="wrap">
+      <p>
+        {SITE.amazonDisclosure} Los botones a Amazon.es son enlaces de afiliado
+        (publicidad). <a href="/politica-afiliados/">Cómo nos financiamos</a>.
+      </p>
+    </div>
   </div>
 
-  <h2>Guías pilar</h2>
-  <div class="table-scroll">
-    <table class="toc-table">
-      <thead>
-        <tr>
-          <th>Guía</th>
-          <th>Para qué sirve</th>
-        </tr>
-      </thead>
-      <tbody>
+  <section id="guias-destacadas" class="section-block">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Guías pilar · Banco de pruebas y ficha técnica</p>
+        <h2>Análisis técnicos con criterio de taller</h2>
+      </div>
+      <p class="section-sub">
+        Cada guía cruza normativa europea, cotas reales y lo que descartamos antes de abrir Amazon.
+      </p>
+    </div>
+
+    <div class="photo-grid">
+      {
+        guides.map((guide, idx) => (
+          <article class={`guide-card ${idx === 0 ? 'guide-card-featured' : ''}`}>
+            <a class="guide-card-link" href={guide.href}>
+              <div class="guide-card-media">
+                <img
+                  src={guide.image}
+                  alt={guide.imageAlt}
+                  width="1152"
+                  height="864"
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <span class="guide-pill">{guide.category}</span>
+              </div>
+              <div class="guide-card-body">
+                <div class="guide-card-meta">
+                  <span class="mono">{guide.specTag}</span>
+                  <span class="mono">{guide.readTime}</span>
+                </div>
+                <h3>{guide.title}</h3>
+                <p>{guide.dek}</p>
+                <span class="guide-card-cta">Leer guía técnica →</span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Archivo por especialidades</p>
+        <h2>Los cinco oficios de BricoClave</h2>
+      </div>
+      <p class="section-sub">
+        Empieza por el problema técnico de tu casa, no por el escaparate del fabricante.
+      </p>
+    </div>
+
+    <div class="cluster-cards">
+      {
+        clusters.map((cluster) => (
+          <a class="cluster-card" href={cluster.href}>
+            <div class="cluster-card-top">
+              <span class="cluster-stamp">{cluster.code}</span>
+              <span class="cluster-kicker">{cluster.kicker}</span>
+            </div>
+            <h3>{cluster.title}</h3>
+            <p>{cluster.summary}</p>
+            <span class="cluster-arrow">Entrar al clúster →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <EcosystemDiagram />
+  </section>
+
+  <section slot="after-main" id="herramientas-banco" class="tools-band">
+    <div class="wrap">
+      <div class="tools-band-head">
+        <div>
+          <p class="kicker kicker-amber">Calculadoras interactivas · Uso gratuito</p>
+          <h2>Herramientas de banco antes de comprar</h2>
+        </div>
+        <p>
+          Introduce las medidas reales de tu puerta o las herramientas que ya tienes en casa. Sin registro ni correos.
+        </p>
+      </div>
+
+      <div class="tools-showcase-grid">
         {
-          guides.map((guide) => (
-            <tr>
-              <td>
-                <a href={guide.href}>{guide.title}</a>
-              </td>
-              <td>{guide.dek}</td>
-            </tr>
+          tools.map((tool, idx) => (
+            <article class="tool-showcase-card">
+              <div class="tool-showcase-icon" aria-hidden="true">
+                {idx === 0 ? (
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="4" y="14" width="32" height="12" rx="6" stroke="#F59E0B" stroke-width="2.5" />
+                    <circle cx="20" cy="20" r="3" fill="#F59E0B" />
+                    <line x1="20" y1="6" x2="20" y2="12" stroke="#94A3B8" stroke-width="2" />
+                    <line x1="6" y1="32" x2="34" y2="32" stroke="#F59E0B" stroke-width="2" />
+                    <line x1="6" y1="29" x2="6" y2="35" stroke="#F59E0B" stroke-width="2" />
+                    <line x1="34" y1="29" x2="34" y2="35" stroke="#F59E0B" stroke-width="2" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="6" y="12" width="28" height="20" rx="3" stroke="#F59E0B" stroke-width="2.5" />
+                    <rect x="13" y="7" width="14" height="5" rx="1" fill="#F59E0B" />
+                    <path d="M21 16l-5 7h4l-1 5 5-7h-4l1-5z" fill="#F8FAFC" />
+                  </svg>
+                )}
+              </div>
+              <span class="tool-badge">{tool.badge}</span>
+              <h3>{tool.title}</h3>
+              <p>{tool.summary}</p>
+              <a class="btn-amber" href={tool.href}>{tool.cta} →</a>
+            </article>
           ))
         }
-      </tbody>
-    </table>
-  </div>
+      </div>
+    </div>
+  </section>
 
-  <EcosystemDiagram />
-
-  <h2>Herramientas de banco</h2>
-  <div class="two-col">
-    {
-      tools.map((tool) => (
-        <article class="tool-panel">
-          <h3>
-            <a href={tool.href}>{tool.title}</a>
-          </h3>
-          <p>{tool.summary}</p>
-        </article>
-      ))
-    }
-  </div>
-
-  <section class="note" id="metodologia">
-    <h2>Cómo evaluamos</h2>
-    <p>
-      No tenemos un laboratorio propio ni fingimos haber destrozado bombines o
-      ciclado baterías hasta el fallo. Cruzamos fichas técnicas, manuales de
-      instalación, normas europeas (EN 1303, EN 60825 para láser, protocolos
-      OpenTherm) y la realidad del recambio en España: si no hay cilindro de esa
-      medida o batería de esa plataforma, no te sirve de nada un ranking.
-    </p>
-    <p>
-      Cuando un dato no está publicado, lo decimos. Los precios son rangos
-      orientativos en Amazon.es, no una captura eterna. El botón te lleva al
-      precio actual.
-    </p>
-    <p><a href="/metodologia/">Leer la metodología completa</a></p>
+  <section slot="after-main" class="method-band">
+    <div class="wrap method-grid">
+      <div class="method-copy">
+        <p class="kicker">Transparencia editorial</p>
+        <h2>Cómo evaluamos, sin fingir un laboratorio</h2>
+        <p>
+          No tenemos un laboratorio propio ni fingimos haber destrozado bombines
+          o ciclado baterías hasta el fallo. Cruzamos fichas técnicas oficiales,
+          manuales de instalación, normas europeas (EN 1303, EN 60825 para láser,
+          protocolos OpenTherm y eBUS) y la disponibilidad real de recambio en
+          España.
+        </p>
+        <p>
+          Cuando un dato no está publicado, lo decimos. Los precios son rangos
+          orientativos en Amazon.es, nunca una captura inventada.
+        </p>
+        <a class="method-link" href="/metodologia/">Leer la metodología completa →</a>
+      </div>
+      <aside class="method-callout">
+        <h3>Regla de oro del taller</h3>
+        <ul>
+          <li>Si ya tienes tres baterías 18V de una plataforma, quédate en ese carril.</li>
+          <li>Si el bombín actual abre fino y no asoma a la calle, no lo cambies por moda.</li>
+          <li>Si tu caldera solo admite on/off, un termostato «inteligente» no la hará modular por magia.</li>
+        </ul>
+      </aside>
+    </div>
   </section>
 </BaseLayout>

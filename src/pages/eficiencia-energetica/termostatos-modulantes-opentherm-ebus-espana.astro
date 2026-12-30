@@ -39,6 +39,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
+  image="/images/guia-termostato.jpg"
   type="article"
   jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
 >
@@ -55,6 +56,10 @@ const faqs = [
       <span>Revisado: {SITE.reviewedLabel}</span>
       <span>OpenTherm · eBUS · EMS · on/off</span>
     </p>
+    <figure class="article-cover">
+      <img src="/images/guia-termostato.jpg" alt="Termostato modulante minimalista instalado en pared de salón moderno junto a panelado de roble" width="1152" height="864" fetchpriority="high" decoding="async" />
+      <figcaption>Antes de elegir diseño o conectividad wifi, comprueba si tu caldera habla OpenTherm, eBUS o EMS.</figcaption>
+    </figure>
 
     <div class="prose">
       <p class="lead">

@@ -39,6 +39,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
+  image="/images/guia-hidrolimpiadora.jpg"
   type="article"
   jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
 >
@@ -55,6 +56,10 @@ const faqs = [
       <span>Revisado: {SITE.reviewedLabel}</span>
       <span>bar · l/h · uso doméstico</span>
     </p>
+    <figure class="article-cover">
+      <img src="/images/guia-hidrolimpiadora.jpg" alt="Lanza de hidrolimpiadora limpiando baldosas de piedra en terraza exterior española con contraste visible" width="1152" height="864" fetchpriority="high" decoding="async" />
+      <figcaption>La presión (bar) despega la suciedad incrustada; el caudal (l/h) es lo que arrastra y reduce el tiempo de limpieza.</figcaption>
+    </figure>
 
     <div class="prose">
       <p class="lead">

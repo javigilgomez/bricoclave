@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/medicion-laser/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Medición láser' },
+];
+---
+
+<BaseLayout
+  title="Medición láser: niveles y diagnóstico"
+  description="Niveles láser para bricolaje en España: líneas cruzadas o 360, haz verde o rojo, precisión en mm/m, autonivelación e índice IP."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Clúster 04 · Cotas</p>
+  <h1>Un láser no nivela la pared. Solo te dice cuánto se tuerce.</h1>
+  <p class="dek">
+    Para colgar una cocina en un piso suele bastar un cruzado bien
+    autonivelado. El 360 entra cuando necesitas la misma cota en las cuatro
+    paredes sin ir moviendo el trípode a ojo.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: diciembre 2026</span>
+    <span>Clase 2 · mm/m · IP</span>
+  </p>
+
+  <div class="prose">
+    <p>
+      Mira tres números antes que el color del maletín: precisión (por ejemplo
+      ±0,3 mm/m), rango de autonivelación (típicamente ±3° o ±4°) y si el
+      fabricante declara alcance con receptor. El haz verde se ve mejor a
+      plena luz; consume más y no corrige una mala base.
+    </p>
+    <p>
+      Un láser de clase 2 no es un juguete para apuntar a los ojos. En obra
+      con sol directo, el receptor deja de ser un extra.
+    </p>
+  </div>
+
+  <h2>Guía pilar</h2>
+  <div class="cluster-index">
+    <a class="cluster-row" href="/medicion-laser/mejores-niveles-laser-360-bricolaje/">
+      <span class="cluster-code">01</span>
+      <span>
+        <p class="cluster-title">Niveles láser 360 para bricolaje</p>
+        <p>Especificaciones que importan, matriz de uso y lo que descartamos.</p>
+      </span>
+    </a>
+  </div>
+
+  <AmazonCta
+    query="nivel laser 360 autonivelante"
+    range="niveles de líneas y 360, según alcance y color de haz"
+  />
+</BaseLayout>

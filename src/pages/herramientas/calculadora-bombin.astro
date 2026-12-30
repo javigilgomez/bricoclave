@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CylinderDiagram from '../../components/CylinderDiagram.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { SITE, amazonSearchUrl } from '../../config/site';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/herramientas/calculadora-bombin/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Calculadora de bombín' },
+];
+const searchBase = amazonSearchUrl('bombin perfil europeo');
+---
+
+<BaseLayout
+  title="Calculadora de medida de bombín europeo"
+  description="Calcula la medida de un bombín de perfil europeo: grosor de puerta, cotas interior y exterior y tipo de escudo. Resultado tipo 30x40 o 35x45."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Herramienta de banco · cotas en mm</p>
+  <h1>Calculadora de bombín europeo</h1>
+  <p class="dek">
+    El origen es el centro del tornillo del canto. El resultado se escribe
+    siempre exterior × interior. Un 30×40 no es un 40×30.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: {SITE.reviewedLabel}</span>
+    <span>Saltos de 5 mm · mínimo habitual 30 mm por lado</span>
+  </p>
+
+  <CylinderDiagram caption="Croquis de referencia: A exterior 30 mm, B interior 40 mm. La calculadora redondea cada lado al salto de 5 mm." />
+
+  <div class="calc-grid">
+    <form class="calc tool-panel" id="bombin-form">
+      <fieldset>
+        <legend>Cómo estás midiendo</legend>
+        <label class="check-row">
+          <input type="radio" name="modo" value="cilindro" checked />
+          <span>Tengo el bombín fuera o mido el cilindro actual, del tornillo a cada extremo.</span>
+        </label>
+        <label class="check-row">
+          <input type="radio" name="modo" value="puerta" />
+          <span>Mido la puerta: del tornillo a cada cara, y luego aplico el escudo.</span>
+        </label>
+      </fieldset>
+
+      <label for="grosor">
+        Grosor de la hoja
+        <span class="hint">Opcional. Sirve para contrastar A + B con la puerta.</span>
+      </label>
+      <input id="grosor" name="grosor" type="number" min="20" max="120" step="1" inputmode="decimal" placeholder="mm" />
+
+      <label for="exterior">
+        Distancia exterior A
+        <span class="hint">Del centro del tornillo hacia la calle, en mm.</span>
+      </label>
+      <input id="exterior" name="exterior" type="number" min="10" max="90" step="0.5" inputmode="decimal" required />
+
+      <label for="interior">
+        Distancia interior B
+        <span class="hint">Del centro del tornillo hacia casa, en mm. Si hay pomo, mide el cuerpo, no la punta del pomo.</span>
+      </label>
+      <input id="interior" name="interior" type="number" min="10" max="90" step="0.5" inputmode="decimal" required />
+
+      <label for="escudo">Tipo de escudo</label>
+      <select id="escudo" name="escudo">
+        <option value="ninguno">Sin escudo / solo embellecedor fino</option>
+        <option value="seguridad">Escudo de seguridad exterior</option>
+      </select>
+
+      <label for="grosor-escudo">
+        Grosor del escudo exterior
+        <span class="hint">Solo si vas a poner o ya tienes escudo. En mm, desde la cara de la puerta.</span>
+      </label>
+      <input id="grosor-escudo" name="grosorEscudo" type="number" min="0" max="30" step="0.5" value="0" inputmode="decimal" />
+
+      <button class="calc-btn" type="submit">Calcular medida</button>
+    </form>
+
+    <div class="result-box" id="bombin-result" aria-live="polite">
+      <p class="kicker">Resultado</p>
+      <p>Introduce las cotas y pulsa calcular. No pedimos datos ni los enviamos a ningún servidor.</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <h2>Cómo interpreta el resultado</h2>
+    <p>
+      Redondeamos cada lado al múltiplo de 5 mm más cercano, con un mínimo
+      habitual de 30 mm. En el lado de la calle, si dudas entre dos medidas,
+      quédate con la corta: es peor que asome a que quede un milímetro
+      hundido. Con escudo de seguridad, el cilindro tiene que llegar al
+      frente del escudo sin convertirlo en un peldaño.
+    </p>
+    <p>
+      Esto es una ayuda de taller, no una medición certificada. Si la puerta
+      es acorazada o el herraje es raro, lleva el bombín viejo a la
+      cerrajería.
+    </p>
+  </div>
+
+  <AmazonCta query="bombin perfil europeo" range="cilindros según la medida calculada" />
+
+  <script define:vars={{ searchBase, amazonRel: SITE.amazonRel }}>
+    const form = document.getElementById('bombin-form');
+    const result = document.getElementById('bombin-result');
+
+    function roundTo5(value) {
+      return Math.round(value / 5) * 5;
+    }
+
+    function clampSide(value) {
+      return Math.max(30, value);
+    }
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement) || !result) return;
+
+      const data = new FormData(form);
+      const modo = String(data.get('modo') || 'cilindro');
+      const exterior = Number(data.get('exterior'));
+      const interior = Number(data.get('interior'));
+      const grosor = Number(data.get('grosor') || 0);
+      const escudo = String(data.get('escudo') || 'ninguno');
+      const grosorEscudo = Number(data.get('grosorEscudo') || 0);
+
+      if (!Number.isFinite(exterior) || !Number.isFinite(interior)) {
+        result.innerHTML = '<p>Revisa las cotas: tienen que ser números en milímetros.</p>';
+        return;
+      }
+
+      let rawA = exterior;
+      let rawB = interior;
+      const notes = [];
+
+      if (modo === 'puerta') {
+        rawA = exterior + (escudo === 'seguridad' ? grosorEscudo : 0);
+        rawB = interior;
+        notes.push(
+          'Has medido la puerta. En modo puerta sumamos el grosor del escudo solo al lado exterior.',
+        );
+      } else if (escudo === 'seguridad' && grosorEscudo > 0) {
+        notes.push(
+          'Si el bombín actual ya llegaba al frente del escudo, usa esa cota. Si solo mediste hasta la cara de la puerta, cambia a modo puerta.',
+        );
+      }
+
+      let sideA = clampSide(roundTo5(rawA));
+      let sideB = clampSide(roundTo5(rawB));
+
+      if (rawA - sideA > 2) {
+        sideA = clampSide(sideA - 5);
+        notes.push('En el exterior hemos bajado un salto: más vale corto que asomando.');
+      }
+
+      const medida = `${sideA}×${sideB}`;
+      const query = `bombin perfil europeo ${sideA}x${sideB}`;
+      const url = new URL(searchBase);
+      url.searchParams.set('k', query);
+
+      if (grosor > 0) {
+        const suma = sideA + sideB;
+        notes.push(
+          `Contraste: hoja ${grosor} mm; el cilindro propuesto suma ${suma} mm. La diferencia la absorben holguras, escudo y el hecho de que el tornillo no siempre cae en el centro.`,
+        );
+      }
+
+      if (sideA > sideB + 5) {
+        notes.push('El lado de la calle sale más largo que el interior. Confirma que no has invertido A y B.');
+      }
+
+      result.innerHTML = `
+        <p class="kicker">Medida propuesta</p>
+        <p class="result-measure">${medida}</p>
+        <p>Exterior ${sideA} mm · interior ${sideB} mm · total ${sideA + sideB} mm.</p>
+        <p>${notes.join(' ')}</p>
+        <p class="cta">
+          <a href="${url.toString()}" rel="${amazonRel}" target="_blank">Ver precio actual en Amazon.es</a>
+          <small>Publicidad · enlace de afiliado. Busca exactamente ${sideA}x${sideB}.</small>
+        </p>
+      `;
+    });
+  </script>
+</BaseLayout>

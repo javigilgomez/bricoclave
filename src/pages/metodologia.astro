@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, canonicalUrl } from '../config/site';
+
+const path = '/metodologia/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Cómo evaluamos en BricoClave',
+  dateModified: SITE.reviewedISO,
+  inLanguage: SITE.lang,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  mainEntityOfPage: canonicalUrl(path),
+};
+---
+
+<BaseLayout
+  title="Cómo evaluamos"
+  description="Metodología editorial de BricoClave: especificaciones, compatibilidades, recambios y normativa europea. Sin pruebas de laboratorio inventadas."
+  path={path}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={[{ href: '/', label: 'Inicio' }, { href: path, label: 'Cómo evaluamos' }]} />
+  <article class="prose">
+    <p class="kicker">EEAT · método</p>
+    <h1>Cómo evaluamos</h1>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>Sin ensayos destructivos propios</span>
+    </p>
+    <p class="lead">
+      Esta página existe para que sepas qué hay detrás de una recomendación y
+      qué no. Preferimos un «no lo sabemos» a una estrella inventada.
+    </p>
+
+    <h2>Qué sí hacemos</h2>
+    <ol class="method-list">
+      <li>
+        <div>
+          <strong>Leemos la ficha, no el eslogan.</strong> Voltaje nominal frente
+          a «máximo», par en Nm, cotas A×B, protocolo de caldera, clase de láser,
+          caudal en l/h. Si el fabricante no publica el dato, no lo rellenamos.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Miramos compatibilidad real.</strong> Una batería 18V no entra
+          en otra marca. Un termostato OpenTherm no habla eBUS. Un bombín 30×40
+          montado al revés es un 40×30.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Comprobamos recambio y medida en España.</strong> Perfil
+          europeo, saltos de 5 mm, calderas habituales (Baxi, Vaillant, Saunier
+          Duval, Bosch/Junkers) y plataformas de batería que se venden aquí.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Cruzamos normativa.</strong> EN 1303 en cilindros, marcado CE,
+          clases de láser, RITE cuando hablamos de instalación térmica. No
+          sustituimos a un instalador habilitado.
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Decimos cuándo no comprar.</strong> Si tu herramienta actual
+          cubre el uso, o si el problema es de instalación y no de aparato, lo
+          escribimos.
+        </div>
+      </li>
+    </ol>
+
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No publicamos valoraciones medias de Amazon ni las copiamos como si fueran nuestras.</li>
+      <li>No inventamos precios exactos. Usamos rangos orientativos y el botón «Ver precio actual en Amazon.es».</li>
+      <li>No afirmamos haber forzado, ciclado o ensayado productos en banco si no lo hemos hecho.</li>
+      <li>No cobramos a marcas por salir mejor colocadas. El orden de una tabla sigue el criterio técnico de esa guía, no una puja.</li>
+    </ul>
+
+    <h2>Afiliación</h2>
+    <p>
+      {SITE.amazonDisclosure} Eso no cambia las cotas ni las incompatibilidades.
+      El detalle está en la <a href="/politica-afiliados/">política de afiliados</a>.
+    </p>
+
+    <h2>Actualización</h2>
+    <p>
+      Cada guía lleva la marca «Revisado: {SITE.reviewedLabel}». Si cambia una
+      alianza de baterías, un protocolo de caldera o una medida de seguridad,
+      se revisa el texto y la fecha.
+    </p>
+  </article>
+</BaseLayout>

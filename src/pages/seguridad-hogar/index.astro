@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CylinderDiagram from '../../components/CylinderDiagram.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/seguridad-hogar/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Seguridad del hogar' },
+];
+---
+
+<BaseLayout
+  title="Seguridad del hogar: bombines y escudos"
+  description="Cerrajería antibumping en España: bombín de perfil europeo, medida A×B, escudo y lo que de verdad reduce el riesgo de rotura o bumping."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Clúster 02 · Cerrajería</p>
+  <h1>La puerta se ataca por el cilindro que asoma</h1>
+  <p class="dek">
+    Un bombín «antibumping» mal medido, sobresaliendo un centímetro, es peor
+    que un cilindro mediocre bien enrasado y protegido por un escudo. Primero
+    la cota. Después el grado de seguridad.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: diciembre 2026</span>
+    <span>Perfil europeo · EN 1303</span>
+  </p>
+
+  <div class="prose">
+    <p>
+      En vivienda española el cilindro habitual es el de perfil europeo. Se
+      pide por dos números: exterior × interior, en milímetros, medidos desde
+      el centro del tornillo del canto. Un 30×40 y un 40×30 no son
+      intercambiables. El orden dice qué lado mira a la calle.
+    </p>
+    <p>
+      El bumping, la ganzúa y la rotura no se resuelven con el mismo detalle
+      de ficha. Antitaladro, antiextracción y antirotura importan tanto como
+      el antibumping de catálogo. Si el cilindro sobresale, una mordaza tiene
+      de dónde agarrar.
+    </p>
+  </div>
+
+  <CylinderDiagram />
+
+  <h2>Guías y herramientas</h2>
+  <div class="cluster-index">
+    <a class="cluster-row" href="/seguridad-hogar/mejores-bombines-antibumping-perfil-europeo/">
+      <span class="cluster-code">01</span>
+      <span>
+        <p class="cluster-title">Bombines antibumping de perfil europeo</p>
+        <p>Cómo leer EN 1303, qué pedir y qué no comprar por el nombre comercial.</p>
+      </span>
+    </a>
+    <a class="cluster-row" href="/herramientas/calculadora-bombin/">
+      <span class="cluster-code">02</span>
+      <span>
+        <p class="cluster-title">Calculadora de medida de bombín</p>
+        <p>Grosor, cotas y escudo. Devuelve una medida tipo 30×40 o 35×45.</p>
+      </span>
+    </a>
+  </div>
+
+  <AmazonCta
+    query="bombin antibumping perfil europeo"
+    range="cilindros y escudos de seguridad, según medida y grado"
+  />
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { SITE, amazonProductUrl, amazonSearchUrl } from '../config/site';
+
+interface Props {
+  query?: string;
+  asinOrQuery?: string;
+  label?: string;
+  range?: string;
+}
+
+const {
+  query,
+  asinOrQuery,
+  label = 'Ver precio actual en Amazon.es',
+  range,
+} = Astro.props;
+
+const href = asinOrQuery
+  ? amazonProductUrl(asinOrQuery)
+  : amazonSearchUrl(query ?? 'bricolaje');
+---
+
+<p class="cta">
+  {range && <span class="price-range">Rango orientativo en Amazon.es: {range}</span>}
+  <a href={href} rel={SITE.amazonRel} target="_blank">{label}</a>
+  <small>Publicidad · enlace de afiliado. El precio lo marca Amazon.es en el momento de la consulta.</small>
+</p>

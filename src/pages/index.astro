@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EcosystemDiagram from '../components/EcosystemDiagram.astro';
+import { SITE, clusters, guides, tools } from '../config/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${SITE.name}: ${SITE.tagline}`,
+  url: SITE.url,
+  inLanguage: SITE.lang,
+  description:
+    'Guías técnicas de bricolaje en España: baterías 18V, bombines, termostatos modulantes, láser e hidrolimpiadoras.',
+};
+---
+
+<BaseLayout
+  title={`${SITE.name}: ${SITE.tagline}`}
+  description="Guías técnicas de herramientas, seguridad y mejora del hogar en España. Compatibilidades, cotas en milímetros y criterio de compra sin humo."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="home-hero">
+    <div>
+      <p class="kicker">N.º 01 · Taller · {SITE.reviewedLabel}</p>
+      <h1>Mide, comprueba el carril y luego compra. Si hace falta.</h1>
+      <p class="dek">
+        BricoClave es un manual de consulta para reformas y mantenimiento en
+        España. Hablamos de baterías 18V que no se mezclan, de bombines que no
+        pueden asomar a la calle y de calderas que solo modulan si el termostato
+        habla su idioma.
+      </p>
+    </div>
+    <aside class="hero-aside">
+      <h2>Antes de abrir Amazon</h2>
+      <p>
+        Si ya tienes tres baterías de una plataforma, quédate ahí. Si el bombín
+        actual abre bien y no asoma, no lo cambies por moda. Si tu caldera solo
+        admite on/off, un termostato «inteligente» no la va a hacer condensar
+        mejor por arte de magia.
+      </p>
+      <p>
+        <a href="/metodologia/">Cómo evaluamos, sin fingir un laboratorio</a>
+      </p>
+    </aside>
+  </section>
+
+  <h2>Los cinco oficios de esta casa</h2>
+  <p class="prose">
+    Cada bloque tiene una guía pilar, tablas de especificación y lo que
+    descartamos. Empieza por el problema, no por el producto.
+  </p>
+  <div class="cluster-index">
+    {
+      clusters.map((cluster) => (
+        <a class="cluster-row" href={cluster.href}>
+          <span class="cluster-code">{cluster.code}</span>
+          <span>
+            <p class="cluster-title">{cluster.title}</p>
+            <p class="cluster-kicker">{cluster.kicker}</p>
+            <p>{cluster.summary}</p>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2>Guías pilar</h2>
+  <div class="table-scroll">
+    <table class="toc-table">
+      <thead>
+        <tr>
+          <th>Guía</th>
+          <th>Para qué sirve</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          guides.map((guide) => (
+            <tr>
+              <td>
+                <a href={guide.href}>{guide.title}</a>
+              </td>
+              <td>{guide.dek}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <EcosystemDiagram />
+
+  <h2>Herramientas de banco</h2>
+  <div class="two-col">
+    {
+      tools.map((tool) => (
+        <article class="tool-panel">
+          <h3>
+            <a href={tool.href}>{tool.title}</a>
+          </h3>
+          <p>{tool.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="note" id="metodologia">
+    <h2>Cómo evaluamos</h2>
+    <p>
+      No tenemos un laboratorio propio ni fingimos haber destrozado bombines o
+      ciclado baterías hasta el fallo. Cruzamos fichas técnicas, manuales de
+      instalación, normas europeas (EN 1303, EN 60825 para láser, protocolos
+      OpenTherm) y la realidad del recambio en España: si no hay cilindro de esa
+      medida o batería de esa plataforma, no te sirve de nada un ranking.
+    </p>
+    <p>
+      Cuando un dato no está publicado, lo decimos. Los precios son rangos
+      orientativos en Amazon.es, no una captura eterna. El botón te lleva al
+      precio actual.
+    </p>
+    <p><a href="/metodologia/">Leer la metodología completa</a></p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import EcosystemDiagram from '../../components/EcosystemDiagram.astro';
+import { SITE } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path =
+  '/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/';
+const title =
+  'Compatibilidad de baterías 18V: Makita, Bosch, DeWalt y Einhell';
+const description =
+  'Tabla de compatibilidad real entre Makita LXT, Bosch Professional, Bosch Power for All, DeWalt XR y Einhell Power X-Change. 18 V no significa intercambiable.';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: '/herramientas-bateria/', label: 'Herramientas a batería' },
+  { href: path, label: 'Compatibilidad 18V' },
+];
+const faqs = [
+  {
+    q: '¿Puedo usar una batería Makita 18V en una DeWalt 18V?',
+    a: 'No de forma oficial. Cambian el patín, los contactos y la comunicación entre pack y herramienta. Un adaptador de terceros no convierte una plataforma en otra.',
+  },
+  {
+    q: '¿Bosch azul y Bosch verde usan la misma batería 18V?',
+    a: 'No. Bosch Professional 18V (azul, AMPShare) y Bosch Power for All 18V (verde) son sistemas distintos. El fabricante lo dice de forma expresa.',
+  },
+  {
+    q: '¿20V MAX de DeWalt es más potente que 18V de Makita?',
+    a: 'En la práctica ambos son packs de cinco celdas de ion-litio: unos 18 V nominales y cerca de 20–21 V a plena carga. El marketing del máximo no autoriza a cruzar baterías ni implica por sí solo más trabajo útil.',
+  },
+  {
+    q: '¿Merece la pena un adaptador de batería entre marcas?',
+    a: 'Solo si aceptas perder comunicación electrónica, garantía y, a menudo, protecciones de temperatura. Para un uso serio, no lo recomendamos.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  type="article"
+  jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Guía pilar · herramientas a batería</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      Si te llevas una sola idea: elige un carril y compra dentro de él. El
+      segundo kit «de oferta» de otra marca te deja con dos cargadores, dos
+      packs a medias y ninguna máquina contenta.
+    </p>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>Análisis de fichas y alianzas · sin ensayo de laboratorio propio</span>
+    </p>
+
+    <div class="prose">
+      <p class="lead">
+        En España el bricolaje a batería se ha llenado de pegatinas 18V y 20V.
+        El número asusta menos que la letra pequeña: LXT, XR, AMPShare, Power
+        for All, Power X-Change. Cada una es un enchufe distinto.
+      </p>
+    </div>
+
+    <EcosystemDiagram />
+
+    <h2>Matriz de compatibilidad</h2>
+    <p class="prose">
+      «Sí» significa compatibilidad oficial dentro de esa plataforma o alianza.
+      «No» significa que no hay intercambio homologado, aunque el voltaje
+      coincida.
+    </p>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Batería \ Herramienta</th>
+            <th>Makita LXT</th>
+            <th>Bosch Pro</th>
+            <th>Bosch verde</th>
+            <th>DeWalt XR</th>
+            <th>Einhell PXC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Makita LXT 18V</td>
+            <td class="num">Sí</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+          </tr>
+          <tr>
+            <td>Bosch Professional 18V</td>
+            <td class="num">No</td>
+            <td class="num">Sí · AMPShare</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+          </tr>
+          <tr>
+            <td>Bosch Power for All 18V</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">Sí · alianza verde</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+          </tr>
+          <tr>
+            <td>DeWalt XR 18V</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">Sí</td>
+            <td class="num">No</td>
+          </tr>
+          <tr>
+            <td>DeWalt FLEXVOLT</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">Sí en XR 18V</td>
+            <td class="num">No</td>
+          </tr>
+          <tr>
+            <td>Einhell Power X-Change</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">No</td>
+            <td class="num">Sí</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Qué es cada carril, sin el folleto</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Plataforma</th>
+            <th>Tensión</th>
+            <th>Comparte pack con</th>
+            <th>Encaje habitual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Makita LXT</td>
+            <td class="num">18 V</td>
+            <td>Solo Makita LXT. XGT 40 V es otro sistema.</td>
+            <td>Uso intensivo y profesional ligero. Catálogo muy amplio.</td>
+          </tr>
+          <tr>
+            <td>Bosch Professional / AMPShare</td>
+            <td class="num">18 V</td>
+            <td>Bosch azul y marcas AMPShare homologadas.</td>
+            <td>Oficio. No mezclar con la gama verde.</td>
+          </tr>
+          <tr>
+            <td>Bosch Power for All</td>
+            <td class="num">18 V</td>
+            <td>Bosch verde y marcas de la alianza (jardín y hogar).</td>
+            <td>Bricolaje y jardín. No es AMPShare.</td>
+          </tr>
+          <tr>
+            <td>DeWalt XR</td>
+            <td class="num">18 V · 20 V MAX</td>
+            <td>XR y packs FLEXVOLT en herramientas XR.</td>
+            <td>Obra y bricolaje exigente.</td>
+          </tr>
+          <tr>
+            <td>Einhell Power X-Change</td>
+            <td class="num">18 V</td>
+            <td>Solo Einhell PXC. Dos packs en máquinas 36 V de la familia.</td>
+            <td>Casa y jardín, con precio de entrada más bajo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pros y contras por perfil de uso</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Si tu uso es…</th>
+            <th>Suele encajar</th>
+            <th>Pros</th>
+            <th>Contras</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ocasional, casa y jardín</td>
+            <td>Einhell PXC o Bosch Power for All</td>
+            <td>Kits de entrada y herramientas de jardín en el mismo pack.</td>
+            <td>Menos margen si luego pasas a uso diario de oficio.</td>
+          </tr>
+          <tr>
+            <td>Intensivo de fin de semana</td>
+            <td>Makita LXT o DeWalt XR</td>
+            <td>Más recambio, más máquinas Solo y mejor red de servicio.</td>
+            <td>Entrar cuesta más que un kit verde de gran superficie.</td>
+          </tr>
+          <tr>
+            <td>Profesional</td>
+            <td>Makita LXT, DeWalt XR o Bosch AMPShare</td>
+            <td>Plataformas pensadas para jornada, polvo y recambio.</td>
+            <td>No tiene sentido «ahorrar» con un sistema DIY si ya vives de ello.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="costly">
+      <h2>Errores caros que te ahorras</h2>
+      <ul>
+        <li>
+          Comprar la herramienta Solo de otra marca «porque estaba de oferta»
+          cuando ya tienes cuatro baterías. El ahorro se va en el primer pack
+          y el segundo cargador.
+        </li>
+        <li>
+          Confundir Bosch azul con Bosch verde. El color no es decoración: es
+          el sistema.
+        </li>
+        <li>
+          Creer que 20 V MAX obliga a tirar las 18 V. En DeWalt XR, 20 V MAX
+          es el nombre comercial de esa familia de 18 V nominales.
+        </li>
+        <li>
+          Dejar packs descargados meses en el trastero. El ion-litio sufre
+          más por abandono que por un uso normal de fin de semana.
+        </li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Qué descartamos y por qué</h2>
+      <ul>
+        <li>
+          <strong>Adaptadores «universales» entre Makita, DeWalt, Bosch y Einhell.</strong>
+          No hay homologación cruzada. Pierdes diálogo batería-máquina y, casi
+          siempre, la garantía.
+        </li>
+        <li>
+          <strong>Packs sin marca clara o «compatibles» de marketplace sin ficha de BMS.</strong>
+          Si no declara capacidad real, protección y cargador previsto, no
+          entra en una recomendación.
+        </li>
+        <li>
+          <strong>Saltar a XGT 40 V o FLEXVOLT «por si acaso».</strong>
+          Si tu trabajo es atornillar y taladrar en vivienda, 18 V bien
+          dimensionado sobra. El sistema mayor solo compensa con máquinas que
+          de verdad lo pidan.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Cuándo no comprar nada</h2>
+    <div class="prose">
+      <p>
+        Si tu taladro con cable hace los agujeros que necesitas y no trabajas
+        en andamio, no abras una plataforma nueva. Si ya estás dentro de un
+        carril y las baterías cargan bien, compra la siguiente máquina Solo
+        de ese mismo carril. El selector de ecosistema está para cuando
+        empiezas de cero o dudas entre quedarte y cambiar.
+      </p>
+      <p>
+        <a href="/herramientas/selector-ecosistema-18v/">Abrir el selector 18V / 20V</a>
+      </p>
+    </div>
+
+    <h2>Dónde mirar el precio actual</h2>
+    <p class="prose">
+      No publicamos un precio fijo: cambia. Estos rangos son orientativos en
+      Amazon.es y sirven solo para situarte.
+    </p>
+    <AmazonCta query="bateria Makita 18V LXT" range="packs LXT sueltos, según Ah" />
+    <AmazonCta query="bateria Bosch Professional 18V" range="packs GBA / ProCORE, según Ah" />
+    <AmazonCta query="bateria DeWalt XR 18V" range="packs XR, según Ah" />
+    <AmazonCta query="bateria Einhell Power X-Change 18V" range="packs PXC, según Ah" />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

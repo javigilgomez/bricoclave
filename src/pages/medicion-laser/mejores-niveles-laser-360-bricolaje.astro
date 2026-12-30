@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { SITE } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/medicion-laser/mejores-niveles-laser-360-bricolaje/';
+const title = 'Niveles láser 360 para bricolaje: especificaciones que sí importan';
+const description =
+  'Cómo elegir un nivel láser 360 o de líneas cruzadas para bricolaje en España: precisión mm/m, autonivelación, haz verde o rojo, IP y receptor.';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: '/medicion-laser/', label: 'Medición láser' },
+  { href: path, label: 'Niveles láser 360' },
+];
+const faqs = [
+  {
+    q: '¿Necesito un láser 360 para reformar un piso?',
+    a: 'No siempre. Para una cocina o un frente de armarios, un cruzado de dos o tres líneas bien apoyado suele bastar. El 360 ahorra tiempo cuando quieres la misma cota en varias paredes.',
+  },
+  {
+    q: '¿El láser verde es más preciso que el rojo?',
+    a: 'No por el color. El verde se ve mejor con luz ambiente. La precisión la da la ficha en mm/m, no el tono del haz.',
+  },
+  {
+    q: '¿Qué significa ±0,3 mm/m?',
+    a: 'Que a 1 metro el error declarado es de 0,3 mm; a 5 metros, del orden de 1,5 mm si se mantiene esa proporción. Es una tolerancia de fabricante, no una promesa en una pared torcida.',
+  },
+  {
+    q: '¿Puedo usarlo al sol en una terraza?',
+    a: 'El haz se pierde. Ahí hace falta receptor o trabajar a primera hora. Subir de precio no convierte el sol en interior.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  type="article"
+  jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Guía pilar · medición láser</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      El láser no corrige un suelo. Te enseña la línea. Si la base está mal
+      o el aparato no se autonivela, la línea miente con mucha limpieza.
+    </p>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>mm/m · autonivelación · clase 2</span>
+    </p>
+
+    <div class="prose">
+      <p class="lead">
+        En bricolaje se mezclan tres aparatos distintos: el nivel de burbuja,
+        el láser de líneas y el láser rotativo de obra. Esta guía se queda en
+        los dos primeros, que son los que tienen sentido en vivienda.
+      </p>
+    </div>
+
+    <h2>Tabla de especificaciones</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Qué mirar</th>
+            <th>Uso doméstico razonable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tipo</td>
+            <td>Cruzado, multilínea o 360</td>
+            <td>Cruzado para un paño; 360 si recorres la estancia</td>
+          </tr>
+          <tr>
+            <td>Precisión</td>
+            <td class="num">mm/m</td>
+            <td class="num">±0,2 a ±0,4 mm/m es terreno habitual</td>
+          </tr>
+          <tr>
+            <td>Autonivelación</td>
+            <td>Rango y aviso fuera de rango</td>
+            <td>±3° o ±4°, con bloqueo o alarma si se pasa</td>
+          </tr>
+          <tr>
+            <td>Haz</td>
+            <td>Rojo o verde</td>
+            <td>Verde si hay luz; rojo si trabajas en interior y quieres ahorrar batería</td>
+          </tr>
+          <tr>
+            <td>Alcance</td>
+            <td>Con y sin receptor</td>
+            <td>En piso, el alcance interior importa más que los 50 m de catálogo</td>
+          </tr>
+          <tr>
+            <td>Protección</td>
+            <td class="num">IP</td>
+            <td>IP54 o más si hay polvo de obra</td>
+          </tr>
+          <tr>
+            <td>Alimentación</td>
+            <td>Pilas o pack de la marca</td>
+            <td>Si ya tienes una plataforma 12 V/18 V, mira si el láser la usa</td>
+          </tr>
+          <tr>
+            <td>Clase</td>
+            <td>Clase de láser</td>
+            <td>Clase 2 habitual; no apuntar a los ojos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Matriz de uso</h2>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Trabajo</th>
+            <th>Herramienta</th>
+            <th>Por qué</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Colgar un cuadro o una balda</td>
+            <td>Nivel de burbuja o láser cruzado pequeño</td>
+            <td>Un 360 es desproporcionado</td>
+          </tr>
+          <tr>
+            <td>Alicatar un baño</td>
+            <td>Cruzado con línea horizontal y vertical</td>
+            <td>Necesitas las dos referencias en el mismo paño</td>
+          </tr>
+          <tr>
+            <td>Cocina en L o falso techo</td>
+            <td>360 con línea horizontal</td>
+            <td>La misma cota en varias paredes sin recolocar a ojo</td>
+          </tr>
+          <tr>
+            <td>Solera o terraza larga</td>
+            <td>Láser con receptor, a veces rotativo</td>
+            <td>El haz visible no llega</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pros y contras</h2>
+    <div class="prose">
+      <p>
+        <strong>Láser cruzado.</strong> Pros: barato, ligero, suficiente para
+        un paño. Contras: vas girando el aparato o marcando a tramos.
+      </p>
+      <p>
+        <strong>Láser 360.</strong> Pros: una horizontal continua alrededor.
+        Contras: más caro, más sensible a la base y al golpe.
+      </p>
+      <p>
+        <strong>Haz verde.</strong> Pros: se ve mejor. Contras: más consumo y
+        el mismo error si el trípode cojea.
+      </p>
+    </div>
+
+    <section class="costly">
+      <h2>Errores caros que te ahorras</h2>
+      <ul>
+        <li>Comprar por el alcance máximo sin receptor. En un salón no usas 40 m; en una terraza al sol no ves 10.</li>
+        <li>Apoyar el láser en una caja o en el suelo irregular y fiarte de la línea.</li>
+        <li>Ignorar el aviso de fuera de rango. Si el aparato está inclinado de más, la línea no está nivelada.</li>
+        <li>Pagar un rotativo de obra para alicatar un baño.</li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Qué descartamos y por qué</h2>
+      <ul>
+        <li>
+          <strong>Láseres sin precisión declarada en mm/m.</strong> Si la ficha
+          solo dice «alta precisión», no hay nada que comparar.
+        </li>
+        <li>
+          <strong>Aparatos sin autonivelación ni modo manual bloqueable</strong>
+          cuando el anuncio los vende como nivel. Una línea libre no es una
+          cota.
+        </li>
+        <li>
+          <strong>Kits con mil accesorios y un láser mediocre.</strong> El
+          trípode decente importa más que el maletín.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Cuándo no comprar</h2>
+    <div class="prose">
+      <p>
+        Si ya tienes un cruzado que se autonivela y solo haces un trabajo al
+        año, no pases a 360 por estética. Un nivel de burbuja de 80–100 cm
+        sigue siendo más rápido para una balda.
+      </p>
+    </div>
+
+    <AmazonCta query="nivel laser 360 verde autonivelante" range="láseres 360, según haz y alcance" />
+    <AmazonCta query="nivel laser lineas cruzadas" range="láseres de líneas cruzadas" />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

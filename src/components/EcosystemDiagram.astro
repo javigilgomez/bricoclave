@@ -1,0 +1,43 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = 'Carriles 18 V cerrados. El mismo voltaje nominal no implica el mismo patín, ni la misma electrónica, ni el mismo cargador.',
+} = Astro.props;
+---
+
+<figure class="figure">
+  <svg viewBox="0 0 740 340" role="img" aria-labelledby="eco-title eco-desc">
+    <title id="eco-title">Esquema de ecosistemas de batería 18V</title>
+    <desc id="eco-desc">
+      Cinco plataformas de 18 voltios dibujadas como carriles separados: Makita LXT, Bosch Professional AMPShare, Bosch Power for All, DeWalt XR y Einhell Power X-Change.
+    </desc>
+    <rect width="740" height="340" fill="#FAF8F4"></rect>
+    <text x="24" y="28" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5C574E">FIG. 01 · PLATAFORMAS 18 V · ESPAÑA</text>
+
+    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#1C1B18">
+      <rect x="24" y="48" width="692" height="46" fill="#F6F4EE" stroke="#1C1B18"></rect>
+      <text x="40" y="76">MAKITA LXT 18 V</text>
+      <text x="430" y="76" fill="#5C574E">carril propio · BL18xx</text>
+
+      <rect x="24" y="104" width="692" height="46" fill="#F6F4EE" stroke="#1C1B18"></rect>
+      <text x="40" y="132">BOSCH PROFESSIONAL 18 V</text>
+      <text x="430" y="132" fill="#5C574E">azul · AMPShare</text>
+
+      <rect x="24" y="160" width="692" height="46" fill="#EFE4CC" stroke="#1C1B18"></rect>
+      <text x="40" y="188">BOSCH POWER FOR ALL 18 V</text>
+      <text x="430" y="188" fill="#5C574E">verde · DIY / jardín</text>
+
+      <rect x="24" y="216" width="692" height="46" fill="#F6F4EE" stroke="#1C1B18"></rect>
+      <text x="40" y="244">DEWALT XR 18 V</text>
+      <text x="430" y="244" fill="#5C574E">XR · admite FLEXVOLT</text>
+
+      <rect x="24" y="272" width="692" height="46" fill="#F6F4EE" stroke="#1C1B18"></rect>
+      <text x="40" y="300">EINHELL POWER X-CHANGE</text>
+      <text x="430" y="300" fill="#5C574E">PXC · bricolaje y jardín</text>
+    </g>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

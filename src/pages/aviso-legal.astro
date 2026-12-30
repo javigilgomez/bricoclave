@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+import { breadcrumbLd } from '../lib/schema';
+
+const path = '/aviso-legal/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Aviso legal' },
+];
+---
+
+<BaseLayout
+  title="Aviso legal"
+  description="Aviso legal de bricoclave.es: titular, condiciones de uso y aviso de afiliación de Amazon."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="prose legal">
+    <h1>Aviso legal</h1>
+    <p class="meta-row"><span>Revisado: {SITE.reviewedLabel}</span></p>
+    <p>
+      Este sitio, <strong>{SITE.domain}</strong>, publica guías técnicas de
+      bricolaje, herramientas y mejora del hogar dirigidas a lectores en
+      España.
+    </p>
+    <h2>Titular</h2>
+    <p>
+      El titular del sitio es el propietario de {SITE.domain}. Los datos
+      identificativos completos (nombre o razón social, NIF y domicilio) se
+      publicarán en esta página en cuanto el dominio esté en explotación
+      comercial. Para cualquier requerimiento, usa el contacto del
+      registrador del dominio mientras tanto.
+    </p>
+    <h2>Condiciones de uso</h2>
+    <p>
+      Los contenidos son orientativos. No sustituyen el criterio de un
+      cerrajero, un instalador habilitado ni la normativa vigente. Antes de
+      intervenir una caldera, una puerta de seguridad o una instalación
+      eléctrica, comprueba el manual del fabricante.
+    </p>
+    <h2>Afiliación</h2>
+    <p>{SITE.amazonDisclosure}</p>
+    <p>
+      Los enlaces a Amazon.es pueden ser enlaces de afiliado. El detalle está
+      en la <a href="/politica-afiliados/">política de afiliados</a>.
+    </p>
+    <h2>Propiedad intelectual</h2>
+    <p>
+      Los textos, tablas y diagramas de BricoClave pertenecen a su titular.
+      Las marcas citadas (Makita, Bosch, DeWalt, Einhell, Amazon y otras)
+      pertenecen a sus respectivos dueños y se usan solo para identificar
+      productos y compatibilidades.
+    </p>
+  </article>
+</BaseLayout>

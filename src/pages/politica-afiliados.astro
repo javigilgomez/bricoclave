@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, amazonTag } from '../config/site';
+import { breadcrumbLd } from '../lib/schema';
+
+const path = '/politica-afiliados/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Política de afiliados' },
+];
+---
+
+<BaseLayout
+  title="Política de afiliados"
+  description="Cómo se financia BricoClave: enlaces de Afiliados de Amazon España, aviso visible y criterio editorial independiente del clic."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="prose legal">
+    <h1>Política de afiliados</h1>
+    <p class="meta-row"><span>Revisado: {SITE.reviewedLabel}</span></p>
+    <p>{SITE.amazonDisclosure}</p>
+    <p>
+      BricoClave participa en el Programa de Afiliados de Amazon EU, que
+      permite obtener ingresos por publicidad a través de enlaces a
+      Amazon.es. El identificador de seguimiento actual es
+      <span class="mono">{amazonTag}</span>.
+    </p>
+    <h2>Qué implica para ti</h2>
+    <ul>
+      <li>Si compras a través de un enlace marcado, Amazon puede atribuirnos una comisión.</li>
+      <li>El precio que pagas es el de Amazon.es. No añadimos recargo.</li>
+      <li>No publicamos precios exactos ni valoraciones de Amazon como si fueran nuestras.</li>
+      <li>Los rangos de precio, cuando aparecen, van etiquetados como «Rango orientativo en Amazon.es».</li>
+      <li>El botón dice «Ver precio actual en Amazon.es» porque el importe cambia.</li>
+    </ul>
+    <h2>Cómo marcamos los enlaces</h2>
+    <p>
+      Los enlaces de afiliado llevan
+      <span class="mono">rel="nofollow sponsored noopener noreferrer"</span>
+      y se abren en una pestaña nueva. Junto al botón indicamos que es
+      publicidad / enlace de afiliado. El aviso de afiliación aparece en la
+      cabecera de todas las páginas.
+    </p>
+    <h2>Independencia</h2>
+    <p>
+      Una comisión no cambia una incompatibilidad. Si dos baterías no se
+      pueden cruzar, lo escribimos aunque las dos se vendan en Amazon. Si no
+      te hace falta comprar, también lo escribimos. No aceptamos pago de
+      marcas por alterar el orden de una tabla.
+    </p>
+    <h2>Amazon y marcas</h2>
+    <p>
+      Amazon y el logotipo de Amazon son marcas de Amazon.com, Inc. o de sus
+      filiales. El resto de marcas citadas pertenecen a sus titulares.
+    </p>
+  </article>
+</BaseLayout>

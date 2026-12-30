@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import CylinderDiagram from '../../components/CylinderDiagram.astro';
+import { SITE } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/seguridad-hogar/mejores-bombines-antibumping-perfil-europeo/';
+const title = 'Bombines antibumping de perfil europeo: cómo elegirlos y medirlos';
+const description =
+  'Guía de bombines de perfil europeo en España: medida A×B, EN 1303, escudo, antibumping y errores de montaje. Sin rankings de estrellas inventadas.';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: '/seguridad-hogar/', label: 'Seguridad del hogar' },
+  { href: path, label: 'Bombines antibumping' },
+];
+const faqs = [
+  {
+    q: '¿Cómo se pide la medida de un bombín europeo?',
+    a: 'Exterior × interior, en milímetros, desde el centro del tornillo del canto. Un 30×40 tiene 30 mm hacia la calle y 40 mm hacia casa. El total 70 mm no basta: también existe el 35×35.',
+  },
+  {
+    q: '¿El bombín puede sobresalir del escudo?',
+    a: 'En el lado de la calle, lo sano es que quede a ras o asome muy poco, del orden de 2–3 mm como máximo en un montaje convencional. Si asoma un centímetro, la medida exterior es larga o está montado al revés.',
+  },
+  {
+    q: '¿Antibumping basta para una puerta de piso?',
+    a: 'No. El bumping es un ataque. También cuentan taladro, extracción, rotura y que el cilindro no ofrezca agarre. Un escudo bien elegido cubre parte de lo que el cilindro solo no resuelve.',
+  },
+  {
+    q: '¿Puedo cambiar el bombín yo mismo?',
+    a: 'En muchas cerraduras sí: se abre la puerta, se quita el tornillo M5 del canto, se gira un poco la llave para alinear la leva y se extrae. Si la cerradura es de seguridad o está bloqueada, llama a un cerrajero. No fuerces con la puerta cerrada.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  type="article"
+  jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Guía pilar · seguridad del hogar</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      No hay un «mejor bombín» universal. Hay una medida correcta, un grado
+      de ataque decente y un escudo que no deje el cilindro de escaparate.
+    </p>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>EN 1303 · perfil europeo · cotas en mm</span>
+    </p>
+
+    <div class="prose">
+      <p class="lead">
+        En cerrajería de vivienda el error más caro no es elegir la marca
+        equivocada. Es pedir un 35×35 porque «la puerta mide 70» y descubrir
+        que el lado de la calle asoma. O montar un 30×40 al revés.
+      </p>
+    </div>
+
+    <CylinderDiagram />
+
+    <h2>Cómo se mide, en el orden del taller</h2>
+    <div class="prose">
+      <ol>
+        <li>Abre la puerta. Con la puerta cerrada no ves el tornillo del canto.</li>
+        <li>Localiza el tornillo M5 que sujeta el cilindro.</li>
+        <li>
+          Si puedes, extrae el bombín: llave puesta, giro corto hasta alinear
+          la leva, tira. Mide del centro del agujero del tornillo a cada
+          extremo.
+        </li>
+        <li>
+          Si no lo sacas, mide del centro del tornillo a cada cara de la
+          puerta. El escudo no forma parte del cilindro: si mides por encima
+          de él sin criterio, te pasarás de largo.
+        </li>
+        <li>Anota siempre exterior × interior. Nunca solo el total.</li>
+      </ol>
+      <p>
+        Los cilindros de serie saltan de 5 en 5 mm: 30×30, 30×35, 30×40,
+        35×35, 35×40, 35×45, 40×40. Por debajo de 30 mm por lado casi no hay
+        perfil europeo convencional.
+      </p>
+      <p>
+        <a href="/herramientas/calculadora-bombin/">Usar la calculadora de medida</a>
+      </p>
+    </div>
+
+    <h2>Qué mirar en la ficha, además del antibumping</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Qué significa en la puerta</th>
+            <th>Qué pedir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Medida A×B</td>
+            <td>Que no asome a la calle ni se hunda tanto que la llave no entre.</td>
+            <td class="num">Cotas en mm, orden exterior × interior</td>
+          </tr>
+          <tr>
+            <td>EN 1303</td>
+            <td>Norma europea de cilindros: durabilidad, seguridad de llave y resistencia al ataque.</td>
+            <td>Grado de ataque declarado, no solo un adjetivo comercial.</td>
+          </tr>
+          <tr>
+            <td>Antibumping / antiganzúa</td>
+            <td>Dificulta ataques de manipulación fina.</td>
+            <td>Que el fabricante lo declare; no basta el título del anuncio.</td>
+          </tr>
+          <tr>
+            <td>Antitaladro</td>
+            <td>Pasadores o insertos duros en la zona de ataque.</td>
+            <td>Protección en el lado exterior como mínimo.</td>
+          </tr>
+          <tr>
+            <td>Antirotura / antiextracción</td>
+            <td>El perfil europeo se puede partir si sobresale y hay agarre.</td>
+            <td>Cilindro con sacrificio o refuerzo, más escudo.</td>
+          </tr>
+          <tr>
+            <td>Leva</td>
+            <td>Tiene que mover tu cerradura. Un pomo interior cambia la medida B.</td>
+            <td>Doble embrague si quieres llave por ambos lados a la vez.</td>
+          </tr>
+          <tr>
+            <td>Escudo</td>
+            <td>Cubre el cilindro y reparte el ataque.</td>
+            <td>Escudo de seguridad atornillado desde dentro, no un embellecedor fino.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Matriz rápida: puerta y prioridad</h2>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Situación</th>
+            <th>Prioridad</th>
+            <th>Qué no hacer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Piso, bombín que asoma</td>
+            <td>Medida correcta + escudo</td>
+            <td>Poner un cilindro «más seguro» igual de largo</td>
+          </tr>
+          <tr>
+            <td>Puerta a calle o casa baja</td>
+            <td>Cilindro de ataque alto + escudo + cierre de calidad</td>
+            <td>Fiarlo todo a un bombín barato antibumping</td>
+          </tr>
+          <tr>
+            <td>Llaves que se copian en cualquier sitio</td>
+            <td>Sistema con tarjeta o control de copia</td>
+            <td>Seguir duplicando una llave sin control</td>
+          </tr>
+          <tr>
+            <td>Cerradura que ya falla</td>
+            <td>Revisar cerradura y alineación de puerta</td>
+            <td>Culpar solo al cilindro</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pros y contras de subir de nivel</h2>
+    <div class="prose">
+      <p>
+        <strong>Cambiar solo el bombín.</strong> Pros: barato y rápido si la
+        medida es correcta. Contras: si el cilindro sigue asomando, el ataque
+        de rotura sigue ahí.
+      </p>
+      <p>
+        <strong>Bombín + escudo.</strong> Pros: el escudo quita agarre y cubre
+        el frente. Contras: hay que recalcular la cota exterior; el escudo
+        tiene grosor.
+      </p>
+      <p>
+        <strong>Sistema de llave controlada.</strong> Pros: menos copias
+        alegres. Contras: más caro y dependes del punto de copia autorizado.
+      </p>
+    </div>
+
+    <section class="costly">
+      <h2>Errores caros que te ahorras</h2>
+      <ul>
+        <li>Pedir «un bombín de 70 mm». 30×40 y 35×35 miden 70 mm y no son el mismo cilindro.</li>
+        <li>Montar el lado largo hacia la calle. El 30×40 invertido es un 40×30.</li>
+        <li>Medir con la cinta blanda desde el embellecedor. El origen es el tornillo.</li>
+        <li>Dejar el cilindro asomando «porque así entra mejor la llave». Eso es agarre para una mordaza.</li>
+        <li>Extraer el bombín con la puerta cerrada y la condena echada. Algunas cerraduras se bloquean.</li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Qué descartamos y por qué</h2>
+      <ul>
+        <li>
+          <strong>Cilindros sin medida A×B en la ficha.</strong> Si el anuncio
+          solo dice «universal» o «70 mm», no hay forma seria de pedirlo.
+        </li>
+        <li>
+          <strong>Bombines que venden el antibumping como única virtud</strong> y
+          no declaran protección frente a taladro o rotura. El ataque real no
+          siempre es fino.
+        </li>
+        <li>
+          <strong>Escudos decorativos atornillados desde fuera.</strong> Un
+          tornillo a la vista en la calle no es un escudo de seguridad.
+        </li>
+        <li>
+          <strong>Cambiar el bombín si la puerta roza o la cerradura está vencida.</strong>
+          Primero el herraje. El cilindro no alinea una hoja torcida.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Cuándo no hace falta cambiarlo</h2>
+    <div class="prose">
+      <p>
+        Si el cilindro abre suave, no asoma, las llaves están controladas y
+        no has perdido un juego, no lo cambies por un anuncio. Si acabas de
+        mudarte o has perdido llaves, ahí sí: cambia el cilindro, no solo el
+        bombín «cuando puedas».
+      </p>
+    </div>
+
+    <AmazonCta
+      query="bombin antibumping perfil europeo 30x40"
+      range="cilindros de perfil europeo, según medida y grado"
+    />
+    <AmazonCta
+      query="escudo seguridad bombin perfil europeo"
+      range="escudos de seguridad para perfil europeo"
+    />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

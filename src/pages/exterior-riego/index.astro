@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/exterior-riego/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Exterior y riego' },
+];
+---
+
+<BaseLayout
+  title="Exterior y riego: hidrolimpiadoras y agua"
+  description="Hidrolimpiadoras para el hogar en España: presión en bar, caudal en l/h, motor de inducción o universal, y riego automatizado sin sobredimensionar."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Clúster 05 · Patio y agua</p>
+  <h1>Los bares impresionan. Los litros por hora limpian.</h1>
+  <p class="dek">
+    Una hidrolimpiadora de 150 bar con poco caudal se eterniza en una terraza.
+    Otra con menos presión y más agua por hora arrastra la suciedad antes.
+    Mira las dos cifras.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: diciembre 2026</span>
+    <span>bar · l/h · uso doméstico</span>
+  </p>
+
+  <div class="prose">
+    <p>
+      Para coche, bicis y un balcón, una máquina compacta de uso ocasional
+      suele bastar. Para un patio de piedra con musgo, importan el caudal, la
+      manguera y que el motor aguante sesiones largas. El motor universal es
+      más ligero y ruidoso; el de inducción pesa más y está pensado para
+      trabajar más rato.
+    </p>
+    <p>
+      En riego, un programador y un goteo bien sectorizado evitan encharcar.
+      No hace falta un cerebro de jardín si solo tienes cuatro macetas.
+    </p>
+  </div>
+
+  <h2>Guía pilar</h2>
+  <div class="cluster-index">
+    <a class="cluster-row" href="/exterior-riego/mejores-hidrolimpiadoras-presion-hogar/">
+      <span class="cluster-code">01</span>
+      <span>
+        <p class="cluster-title">Hidrolimpiadoras para el hogar</p>
+        <p>Presión, caudal, motor y accesorios. Qué máquina no comprar para un uso de domingo.</p>
+      </span>
+    </a>
+  </div>
+
+  <AmazonCta
+    query="hidrolimpiadora domestica"
+    range="hidrolimpiadoras domésticas, según presión y caudal"
+  />
+</BaseLayout>

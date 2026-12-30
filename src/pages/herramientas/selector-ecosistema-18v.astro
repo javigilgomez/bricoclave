@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EcosystemDiagram from '../../components/EcosystemDiagram.astro';
+import { SITE, amazonSearchUrl } from '../../config/site';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/herramientas/selector-ecosistema-18v/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Selector 18V' },
+];
+const searchUrls = {
+  einhell: amazonSearchUrl('Einhell Power X-Change 18V'),
+  boschVerde: amazonSearchUrl('Bosch Power for All 18V'),
+  makita: amazonSearchUrl('Makita LXT 18V'),
+  dewalt: amazonSearchUrl('DeWalt XR 18V'),
+  boschPro: amazonSearchUrl('Bosch Professional 18V'),
+};
+---
+
+<BaseLayout
+  title="Selector de ecosistema de baterías 18V y 20V"
+  description="Elige plataforma de batería 18V o 20V según uso ocasional, intensivo o profesional, presupuesto y herramientas prioritarias. A veces la respuesta es no comprar."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Herramienta de banco · plataformas</p>
+  <h1>Selector de ecosistema 18V / 20V</h1>
+  <p class="dek">
+    Si ya tienes baterías que cargan, la primera recomendación es quedarte.
+    Cambiar de carril solo tiene sentido cuando el catálogo actual no cubre
+    el trabajo.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: {SITE.reviewedLabel}</span>
+    <span>Sin mezclar marcas · sin adaptadores</span>
+  </p>
+
+  <EcosystemDiagram />
+
+  <div class="calc-grid">
+    <form class="calc tool-panel" id="eco-form">
+      <label for="uso">Uso previsto</label>
+      <select id="uso" name="uso">
+        <option value="ocasional">Ocasional: casa, algún mueble, jardín ligero</option>
+        <option value="intensivo">Intensivo: reformas de fin de semana, varios días al mes</option>
+        <option value="profesional">Profesional: trabajo diario</option>
+      </select>
+
+      <label for="presupuesto">Presupuesto de entrada</label>
+      <select id="presupuesto" name="presupuesto">
+        <option value="bajo">Ajustado: kit de inicio</option>
+        <option value="medio">Medio: dos baterías y margen para crecer</option>
+        <option value="alto">Alto: plataforma de oficio</option>
+      </select>
+
+      <label for="ya">¿Ya tienes baterías?</label>
+      <select id="ya" name="ya">
+        <option value="ninguna">No, empiezo de cero</option>
+        <option value="makita">Sí, Makita LXT</option>
+        <option value="bosch-pro">Sí, Bosch Professional azul</option>
+        <option value="bosch-verde">Sí, Bosch Power for All verde</option>
+        <option value="dewalt">Sí, DeWalt XR</option>
+        <option value="einhell">Sí, Einhell Power X-Change</option>
+      </select>
+
+      <fieldset>
+        <legend>Herramientas prioritarias</legend>
+        <label class="check-row"><input type="checkbox" name="prio" value="taladro" /> Taladro / atornillador</label>
+        <label class="check-row"><input type="checkbox" name="prio" value="impacto" /> Atornillador de impacto</label>
+        <label class="check-row"><input type="checkbox" name="prio" value="amoladora" /> Amoladora</label>
+        <label class="check-row"><input type="checkbox" name="prio" value="sierra" /> Sierra</label>
+        <label class="check-row"><input type="checkbox" name="prio" value="jardin" /> Jardín: cortasetos, soplador, cortacésped</label>
+      </fieldset>
+
+      <button class="calc-btn" type="submit">Ver recomendación</button>
+    </form>
+
+    <div class="result-box" id="eco-result" aria-live="polite">
+      <p class="kicker">Resultado</p>
+      <p>Marca el uso y pulsa. El cálculo se hace en tu navegador.</p>
+    </div>
+  </div>
+
+  <script define:vars={{ searchUrls, amazonRel: SITE.amazonRel }}>
+    const form = document.getElementById('eco-form');
+    const result = document.getElementById('eco-result');
+
+    const labels = {
+      makita: 'Makita LXT 18V',
+      'bosch-pro': 'Bosch Professional 18V / AMPShare',
+      'bosch-verde': 'Bosch Power for All 18V',
+      dewalt: 'DeWalt XR 18V',
+      einhell: 'Einhell Power X-Change 18V',
+    };
+
+    const urls = {
+      makita: searchUrls.makita,
+      'bosch-pro': searchUrls.boschPro,
+      'bosch-verde': searchUrls.boschVerde,
+      dewalt: searchUrls.dewalt,
+      einhell: searchUrls.einhell,
+    };
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!(form instanceof HTMLFormElement) || !result) return;
+      const data = new FormData(form);
+      const uso = String(data.get('uso'));
+      const presupuesto = String(data.get('presupuesto'));
+      const ya = String(data.get('ya'));
+      const prio = data.getAll('prio').map(String);
+
+      let key = 'makita';
+      let reason = '';
+      let noBuy = '';
+
+      if (ya !== 'ninguna') {
+        key = ya;
+        reason = `Ya estás en ${labels[ya]}. Quédate y compra la siguiente máquina Solo de ese carril.`;
+        if (uso === 'profesional' && (ya === 'einhell' || ya === 'bosch-verde')) {
+          reason +=
+            ' Si el uso pasa a ser diario de oficio, valora un segundo carril profesional más adelante; no mezcles packs.';
+        }
+      } else if (uso === 'profesional' || presupuesto === 'alto') {
+        key = prio.includes('jardin') && !prio.includes('amoladora') ? 'makita' : 'dewalt';
+        if (prio.includes('amoladora') || prio.includes('sierra')) key = 'makita';
+        reason =
+          'Para uso duro priorizamos una plataforma de oficio con recambio y máquinas Solo. Bosch Professional también vale si te encaja el catálogo AMPShare.';
+      } else if (uso === 'ocasional' && presupuesto === 'bajo') {
+        key = prio.includes('jardin') ? 'bosch-verde' : 'einhell';
+        reason =
+          'Uso ocasional y presupuesto corto: una plataforma de casa y jardín evita pagar de más por un carril de obra.';
+        if (!prio.includes('jardin') && prio.length <= 1) {
+          noBuy =
+            'Si solo vas a taladrar cuatro veces al año y ya tienes un taladro con cable, no hace falta abrir una plataforma 18V.';
+        }
+      } else if (uso === 'ocasional') {
+        key = prio.includes('jardin') ? 'bosch-verde' : 'makita';
+        reason =
+          'Uso ocasional con algo más de presupuesto: o te quedas en jardín/hogar, o entras en LXT si quieres margen para crecer.';
+      } else {
+        key = presupuesto === 'bajo' ? 'einhell' : 'makita';
+        reason =
+          'Uso intensivo de bricolaje: Einhell si el presupuesto manda; Makita LXT si quieres catálogo y recambio a largo plazo. DeWalt XR es la alternativa de obra.';
+      }
+
+      const url = urls[key];
+      result.innerHTML = `
+        <p class="kicker">Carril recomendado</p>
+        <p class="result-measure">${labels[key]}</p>
+        <p>${reason}</p>
+        ${noBuy ? `<p><strong>Cuándo no comprar:</strong> ${noBuy}</p>` : ''}
+        <p>No cruces baterías con otra marca. 18 V y 20 V MAX no son un adaptador.</p>
+        <p class="cta">
+          <a href="${url}" rel="${amazonRel}" target="_blank">Ver precio actual en Amazon.es</a>
+          <small>Publicidad · enlace de afiliado. Rango orientativo en Amazon.es: kits y máquinas Solo de esa plataforma.</small>
+        </p>
+      `;
+    });
+  </script>
+</BaseLayout>

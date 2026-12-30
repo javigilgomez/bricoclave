@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { SITE } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/eficiencia-energetica/termostatos-modulantes-opentherm-ebus-espana/';
+const title = 'Termostatos modulantes OpenTherm y eBUS en España';
+const description =
+  'Cómo elegir un termostato modulante para caldera en España: OpenTherm, eBUS de Vaillant y Saunier Duval, EMS de Bosch/Junkers y el límite del on/off.';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: '/eficiencia-energetica/', label: 'Eficiencia energética' },
+  { href: path, label: 'Termostatos modulantes' },
+];
+const faqs = [
+  {
+    q: '¿OpenTherm y eBUS son lo mismo?',
+    a: 'No. OpenTherm es un protocolo abierto. eBUS es el bus de Vaillant y Saunier Duval. Un termostato OpenTherm no habla eBUS salvo que la caldera lleve un módulo de conversión, como el VR 33 de Vaillant.',
+  },
+  {
+    q: '¿Puedo poner cualquier termostato wifi en mi caldera?',
+    a: 'Casi cualquier caldera admite un contacto on/off. Eso no significa que module. Para modular hace falta que caldera y termostato hablen el mismo protocolo.',
+  },
+  {
+    q: '¿Merece la pena modular si ya tengo un termostato que funciona?',
+    a: 'Si la caldera es de condensación y ahora trabaja a saltos, modular suele tener sentido. Si la instalación está descompensada o la curva de la caldera está mal ajustada, el termostato solo no lo arregla.',
+  },
+  {
+    q: '¿Puedo cablearlo yo?',
+    a: 'El termostato de ambiente suele ir a baja tensión, pero la caldera es un aparato de gas o un equipo térmico. Si no sabes leer el esquema de bornes, que lo haga un instalador. El RITE no es un adorno.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  type="article"
+  jsonLd={[articleLd({ title, description, path }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Guía pilar · eficiencia energética</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      El wifi es lo de menos. Lo que cambia el comportamiento de la caldera
+      es si el termostato solo cierra un relé o si le pide una temperatura
+      de impulsión.
+    </p>
+    <p class="meta-row">
+      <span>Revisado: {SITE.reviewedLabel}</span>
+      <span>OpenTherm · eBUS · EMS · on/off</span>
+    </p>
+
+    <div class="prose">
+      <p class="lead">
+        En una caldera de condensación interesa que el agua de retorno vuelva
+        lo bastante fría como para condensar. Eso se favorece cuando la
+        máquina trabaja más rato a poca potencia, no cuando arranca a tope y
+        se para. Un termostato modulante existe para eso. Uno on/off no.
+      </p>
+    </div>
+
+    <h2>Tres formas de hablar con la caldera</h2>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Enlace</th>
+            <th>Qué dice el termostato</th>
+            <th>Dónde aparece en España</th>
+            <th>Límite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>On/off · contacto libre de tensión</td>
+            <td>Calienta / para</td>
+            <td>Casi cualquier caldera, bornes de termostato ambiente</td>
+            <td>No pide temperatura de impulsión</td>
+          </tr>
+          <tr>
+            <td>OpenTherm</td>
+            <td>Consigna de agua y estado</td>
+            <td>Muchas condensaciones Baxi, Ferroli, y otras con logo OpenTherm</td>
+            <td>La caldera tiene que admitirlo de verdad</td>
+          </tr>
+          <tr>
+            <td>eBUS</td>
+            <td>Bus digital de fabricante</td>
+            <td>Vaillant y Saunier Duval</td>
+            <td>OpenTherm no lo entiende sin módulo</td>
+          </tr>
+          <tr>
+            <td>EMS / bus Bosch</td>
+            <td>Bus de fabricante</td>
+            <td>Bosch, Junkers y marcas del grupo</td>
+            <td>Hace falta termostato o interfaz de ese bus</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo saber qué admite tu caldera</h2>
+    <div class="prose">
+      <ol>
+        <li>Copia el modelo exacto de la placa, no solo «ecoTEC» o «Platinum».</li>
+        <li>Abre el manual de instalación, no el de usuario. Busca OpenTherm, eBUS, EMS, bus o «room thermostat».</li>
+        <li>Mira el termostato actual. Si es de la misma marca y muestra temperatura de agua o averías, probablemente va por bus.</li>
+        <li>Si dudas, pregunta en la revisión. El técnico ve la regleta.</li>
+      </ol>
+    </div>
+
+    <h2>Matriz de decisión</h2>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Tu caldera</th>
+            <th>Camino para modular</th>
+            <th>Si solo conectas on/off</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Admite OpenTherm</td>
+            <td>Termostato OpenTherm (tado, algunos Netatmo/Honeywell, modelos de marca)</td>
+            <td>Calienta, pero pierdes la modulación pedida por el ambiente</td>
+          </tr>
+          <tr>
+            <td>Vaillant / Saunier Duval eBUS</td>
+            <td>Termostato eBUS de la marca, o universal que declare eBUS; o VR 33 + OpenTherm en Vaillant</td>
+            <td>Funciona como interruptor</td>
+          </tr>
+          <tr>
+            <td>Bosch / Junkers EMS</td>
+            <td>EasyControl u otro control EMS compatible</td>
+            <td>Igual: relé, sin diálogo de potencia</td>
+          </tr>
+          <tr>
+            <td>Solo bornes on/off</td>
+            <td>No hay modulación que recuperar con un termostato</td>
+            <td>Es el único modo posible</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Pros y contras</h2>
+    <div class="prose">
+      <p>
+        <strong>Termostato de la marca de la caldera.</strong> Pros: habla el
+        bus nativo y suele mostrar averías. Contras: menos libertad de app y,
+        a veces, más precio.
+      </p>
+      <p>
+        <strong>Universal OpenTherm.</strong> Pros: si tu caldera lo admite,
+        modulas sin casarte con un solo fabricante. Contras: inútil como
+        modulante en eBUS puro.
+      </p>
+      <p>
+        <strong>Wifi on/off.</strong> Pros: programación y control remoto en
+        calderas antiguas. Contras: no convierte una caldera en modulante.
+      </p>
+    </div>
+
+    <section class="costly">
+      <h2>Errores caros que te ahorras</h2>
+      <ul>
+        <li>Comprar un termostato «para caldera» sin mirar el protocolo. El anuncio casi nunca pone eBUS en el título.</li>
+        <li>Poner OpenTherm en una Vaillant eBUS y esperar milagros. Sin módulo o sin termostato eBUS, no hay diálogo.</li>
+        <li>Dejar la caldera con curva de calefacción de fábrica y culpar al termostato nuevo.</li>
+        <li>Pagar un equipo modulante para una caldera que solo tiene bornes on/off.</li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Qué descartamos y por qué</h2>
+      <ul>
+        <li>
+          <strong>Termostatos que no declaran el protocolo</strong> y solo
+          prometen «ahorro del 30 %». Sin saber si modulan, el porcentaje es
+          publicidad.
+        </li>
+        <li>
+          <strong>Puentes caseros entre eBUS y OpenTherm</strong> que no sean
+          el módulo previsto por el fabricante. La caldera no es un Arduino.
+        </li>
+        <li>
+          <strong>Cambiar el termostato si la casa pierde calor por ventanas o radiadores descompensados.</strong>
+          Primero el edificio y el equilibrado. El control viene después.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Cuándo no comprar</h2>
+    <div class="prose">
+      <p>
+        Si ya tienes un control modulante de la marca que programa bien y la
+        casa responde, no lo cambies por una app más vistosa. Si tu caldera
+        es antigua y solo admite on/off, un cronotermostato sencillo puede
+        ser más honesto que un equipo «inteligente» a medias.
+      </p>
+    </div>
+
+    <AmazonCta query="termostato OpenTherm" range="termostatos OpenTherm, según marca y kit" />
+    <AmazonCta query="termostato Vaillant eBUS" range="controles eBUS y pasarelas, según modelo" />
+    <AmazonCta query="Bosch EasyControl" range="controles EMS Bosch/Junkers, según kit" />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

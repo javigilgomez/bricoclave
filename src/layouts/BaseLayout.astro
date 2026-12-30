@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+import { SITE, canonicalUrl, clusters, tools } from '../config/site';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  published?: string;
+  modified?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  type = 'website',
+  jsonLd,
+  published = SITE.reviewedISO,
+  modified = SITE.reviewedISO,
+} = Astro.props;
+
+const canonical = canonicalUrl(path);
+const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+const current = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: SITE.lang,
+  description: SITE.tagline,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {type === 'article' && <meta property="article:published_time" content={published} />}
+    {type === 'article' && <meta property="article:modified_time" content={modified} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <JsonLd data={websiteLd} />
+    {jsonLd && <JsonLd data={jsonLd} />}
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap">
+        <div class="issue-bar">
+          <span>Manual técnico · España</span>
+          <span>Revisado: {SITE.reviewedLabel}</span>
+        </div>
+        <div class="masthead">
+          <a class="brand-mark" href="/" aria-label="Inicio BricoClave">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M6 16h12.2a4.2 4.2 0 1 0 0-1H6v1z" fill="#1C1B18"></path>
+              <circle cx="20.6" cy="15.5" r="1.5" fill="#F6F4EE"></circle>
+              <rect x="6" y="21" width="18" height="1.5" fill="#B45309"></rect>
+            </svg>
+          </a>
+          <div>
+            <a class="brand-name" href="/">Brico<span>Clave</span></a>
+            <p class="brand-tag">{SITE.tagline}</p>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Principal">
+          <a href="/" aria-current={current === '/' ? 'page' : undefined}>Inicio</a>
+          {
+            clusters.map((cluster) => (
+              <a
+                href={cluster.href}
+                aria-current={current.startsWith(cluster.href) ? 'page' : undefined}
+              >
+                {cluster.title}
+              </a>
+            ))
+          }
+          <a
+            href="/herramientas/calculadora-bombin/"
+            aria-current={current.startsWith('/herramientas/') ? 'page' : undefined}
+          >
+            Herramientas
+          </a>
+          <a
+            href="/metodologia/"
+            aria-current={current === '/metodologia/' ? 'page' : undefined}
+          >
+            Cómo evaluamos
+          </a>
+        </nav>
+      </div>
+    </header>
+    <div class="affiliate-banner">
+      <div class="wrap">
+        <p>
+          {SITE.amazonDisclosure} Los botones a Amazon.es son enlaces de afiliado
+          (publicidad). <a href="/politica-afiliados/">Cómo nos financiamos</a>.
+        </p>
+      </div>
+    </div>
+    <main id="contenido" class="site-main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h2>BricoClave</h2>
+          <p>
+            Revista de taller para quien mide antes de comprar. Especificaciones,
+            compatibilidades y normativa europea. Sin rankings de estrellas
+            inventadas.
+          </p>
+          <p>{SITE.amazonDisclosure}</p>
+        </div>
+        <div>
+          <h2>Herramientas</h2>
+          <ul>
+            {tools.map((tool) => <li><a href={tool.href}>{tool.title}</a></li>)}
+            <li><a href="/metodologia/">Cómo evaluamos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/aviso-legal/">Aviso legal</a></li>
+            <li><a href="/privacidad/">Privacidad</a></li>
+            <li><a href="/politica-afiliados/">Política de afiliados</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

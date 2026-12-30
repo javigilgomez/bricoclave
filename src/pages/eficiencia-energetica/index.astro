@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const path = '/eficiencia-energetica/';
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Eficiencia energética' },
+];
+---
+
+<BaseLayout
+  title="Eficiencia energética: termostatos y caldera"
+  description="Termostatos modulantes en España: OpenTherm, eBUS y EMS. Cómo no perder la condensación de la caldera por conectar un termostato solo en on/off."
+  path={path}
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Clúster 03 · Calor y agua</p>
+  <h1>Primero el protocolo. Después el wifi.</h1>
+  <p class="dek">
+    Un termostato bonito conectado como un interruptor deja a la caldera
+    decidiendo sola a qué potencia quemar. En una condensación, eso se nota
+    en el retorno y en los arranques.
+  </p>
+  <p class="meta-row">
+    <span>Revisado: diciembre 2026</span>
+    <span>OpenTherm · eBUS · EMS</span>
+  </p>
+
+  <div class="prose">
+    <p>
+      En España conviven tres conversaciones distintas entre termostato y
+      caldera. El contacto libre de tensión solo dice «enciende» o «para».
+      OpenTherm es un protocolo abierto de dos hilos que pide una temperatura
+      de impulsión. Vaillant y Saunier Duval hablan eBUS; Bosch y Junkers, EMS.
+      Un termostato OpenTherm no entiende eBUS salvo que haya un módulo
+      intermedio, como el VR 33 de Vaillant.
+    </p>
+    <p>
+      El RITE y el instalador habilitado siguen mandando cuando hay que tocar
+      la caldera. Aquí te damos el criterio para no comprar el aparato
+      equivocado; no sustituimos la puesta en marcha.
+    </p>
+  </div>
+
+  <h2>Guía pilar</h2>
+  <div class="cluster-index">
+    <a class="cluster-row" href="/eficiencia-energetica/termostatos-modulantes-opentherm-ebus-espana/">
+      <span class="cluster-code">01</span>
+      <span>
+        <p class="cluster-title">Termostatos modulantes OpenTherm y eBUS</p>
+        <p>Tabla de protocolos, qué mirar en el manual de instalación y cuándo no cambiar nada.</p>
+      </span>
+    </a>
+  </div>
+
+  <h2>Fontanería técnica, sin inventar milagros</h2>
+  <div class="prose">
+    <p>
+      Un reductor de caudal o un aireador bien elegido ahorra más agua que
+      muchos gadgets. Si la caldera da agua irregular, mira primero presión,
+      filtro y vaso de expansión antes de culpar al termostato.
+    </p>
+  </div>
+
+  <AmazonCta
+    query="termostato OpenTherm caldera"
+    range="termostatos modulantes y de fabricante, según protocolo"
+  />
+</BaseLayout>

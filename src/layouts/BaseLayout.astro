@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE, canonicalUrl, clusters, tools } from '../config/site';
 import JsonLd from '../components/JsonLd.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title: string;
@@ -242,6 +243,7 @@ const websiteLd = {
             <li><a href="/metodologia/">Cómo evaluamos</a></li>
             <li><a href="/aviso-legal/">Aviso legal</a></li>
             <li><a href="/privacidad/">Privacidad</a></li>
+            <li><button type="button" class="cookie-settings-link" data-cookie-settings>Configurar cookies</button></li>
             <li><a href="/politica-afiliados/">Política de afiliados</a></li>
           </ul>
         </div>
@@ -265,5 +267,6 @@ const websiteLd = {
         });
       })();
     </script>
+    <CookieBanner />
   </body>
 </html>

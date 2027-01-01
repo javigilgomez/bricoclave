@@ -83,6 +83,17 @@ export const clusters = [
 
 export const guides = [
   {
+    href: '/rebajas-enero/que-herramientas-comprar-rebajas-enero/',
+    cluster: '/rebajas-enero/',
+    category: 'Rebajas de enero',
+    readTime: '7 min',
+    specTag: 'Por presupuesto · 18V · Enero 2027',
+    image: '/images/hero-taller.jpg',
+    imageAlt: 'Banco de taller con herramientas eléctricas, brocas y accesorios ordenados',
+    title: 'Rebajas de enero 2027: qué herramientas comprar y cuáles pueden esperar',
+    dek: 'Compras de bricolaje ordenadas por presupuesto y por la plataforma 18V que ya tienes, con lo que puede esperar a primavera.',
+  },
+  {
     href: '/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/',
     cluster: '/herramientas-bateria/',
     category: 'Herramientas a batería',

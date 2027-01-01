@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, amazonProductUrl } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/rebajas-enero/que-herramientas-comprar-rebajas-enero/';
+const title = 'Rebajas de enero 2027: qué herramientas comprar y cuáles pueden esperar';
+const description =
+  'Qué herramientas merece la pena comprar en las rebajas de enero según presupuesto y plataforma 18V, qué conviene dejar para primavera y cómo comprobar si una rebaja es real.';
+
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Rebajas de enero 2027' },
+];
+
+const rows = [
+  {
+    need: 'Primer taladro a batería para piso',
+    pick: 'Einhell TE-CD 18/48 Li-i (kit con batería 2,5 Ah y cargador)',
+    when: 'En rebajas, si ya lo tenías pensado',
+    guide: '/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/',
+    guideLabel: 'Taladros percutores 18V',
+    asin: 'B08K5BDNZY',
+  },
+  {
+    need: 'Taladro 18V para reforma y ladrillo macizo',
+    pick: 'Makita DHP484RFJ (LXT 18V, brushless)',
+    when: 'En rebajas, mirando qué baterías trae el kit',
+    guide: '/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/',
+    guideLabel: 'Taladros percutores 18V',
+    asin: 'B0CD1279QD',
+  },
+  {
+    need: 'Segunda batería para tu plataforma',
+    pick: 'Makita BL1850B 5,0 Ah, Bosch ProCORE 4,0 Ah, DeWalt DCB184 5,0 Ah o Einhell PXC 4,0 Ah',
+    when: 'En rebajas: las baterías originales suelen entrar en promoción',
+    guide: '/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/',
+    guideLabel: 'Compatibilidad de baterías 18V',
+    asin: 'B015PVD9ME',
+  },
+  {
+    need: 'Terraza, fachada o coche antes de primavera',
+    pick: 'Kärcher K 4 Power Control',
+    when: 'En rebajas si la vas a usar en marzo; si no, puede esperar',
+    guide: '/exterior-riego/mejores-hidrolimpiadoras-presion-hogar/',
+    guideLabel: 'Hidrolimpiadoras',
+    asin: 'B08R43WTR5',
+  },
+  {
+    need: 'Colgar muebles de cocina o alicatar',
+    pick: 'Bosch Quigo verde (líneas cruzadas) o DeWalt 3×360°',
+    when: 'Cuando empiece la obra, rebajas o no',
+    guide: '/medicion-laser/mejores-niveles-laser-360-bricolaje/',
+    guideLabel: 'Niveles láser',
+    asin: 'B097DQ7YPX',
+  },
+  {
+    need: 'Cambiar el bombín de la puerta de entrada',
+    pick: 'Tesa Assa Abloy TX80 30×40 mm',
+    when: 'Cuando toque, pero midiendo antes el cilindro',
+    guide: '/seguridad-hogar/mejores-bombines-antibumping-perfil-europeo/',
+    guideLabel: 'Bombines antibumping',
+    asin: 'B00CDPMJ9U',
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Cuándo empiezan las rebajas de enero en España?',
+    a: 'No hay una fecha única para todo el país. Cada comunidad autónoma fija sus periodos de rebajas y muchas grandes tiendas online arrancan a primeros de enero. Consulta el calendario de tu comunidad y, sobre todo, fíjate en el precio que tenía el producto las semanas anteriores.',
+  },
+  {
+    q: '¿Merece la pena comprar un kit 18V en rebajas si ya tengo otra marca?',
+    a: 'Solo si quieres cambiar de plataforma. Un kit de otra marca te obliga a tener dos cargadores y baterías que no se intercambian. Si ya estás en Makita, Bosch, DeWalt o Einhell, suele salir mejor ampliar con una herramienta sola de tu carril o con una batería extra.',
+  },
+  {
+    q: '¿Cómo sé si el descuento de una herramienta es real?',
+    a: 'Compara el precio actual con el que tenía el mismo modelo en noviembre y diciembre, usando el historial de precios que muestran algunos comparadores. Revisa también qué incluye la caja: un kit con dos baterías y otro con una no se pueden comparar solo por el precio final.',
+  },
+  {
+    q: '¿Qué herramientas de bricolaje bajan más en enero?',
+    a: 'No podemos prometer rebajas en un modelo concreto. Lo que sí se ve cada año es que enero concentra promociones en herramientas a batería, hidrolimpiadoras y accesorios de jardín antes de la temporada de primavera. Por eso conviene llegar con la lista hecha.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  image="/images/hero-taller.jpg"
+  type="article"
+  published="2027-01-01"
+  modified="2027-01-01"
+  jsonLd={[articleLd({ title, description, path, published: '2027-01-01', modified: '2027-01-01' }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <p class="kicker">Rebajas de enero · Compra por presupuesto</p>
+    <h1>{title}</h1>
+    <p class="dek">
+      Enero es buen mes para comprar herramienta, siempre que sepas qué necesitas
+      antes de mirar el cartel de rebajas. Aquí ordenamos las compras habituales
+      de bricolaje por presupuesto y por lo que ya tienes en casa, y señalamos
+      lo que puede esperar a primavera sin perder nada.
+    </p>
+    <p class="meta-row">
+      <span>Publicado: 1 de enero de 2027</span>
+      <span>Rebajas de enero · 18V · España</span>
+    </p>
+
+    <section class="note" id="eleccion-rapida">
+      <p class="kicker">Elección rápida</p>
+      <p>
+        <strong>Si aún no tienes taladro a batería</strong> y lo usas para colgar,
+        montar muebles y taladrar ladrillo hueco, el Einhell TE-CD 18/48 Li-i en
+        kit con batería de 2,5 Ah y cargador es la entrada razonable. Si ya
+        tienes una plataforma 18V, mira antes la tabla: probablemente te convenga
+        más una batería o una herramienta suelta de tu misma marca.
+      </p>
+      <AmazonCta
+        asinOrQuery="B08K5BDNZY"
+        label="Ver Einhell TE-CD 18/48 Li-i en Amazon.es"
+        range="Einhell TE-CD 18/48 Li-i · Power X-Change 18V, kit con batería 2,5 Ah y cargador"
+      />
+    </section>
+
+    <figure class="article-cover">
+      <img
+        src="/images/hero-taller.jpg"
+        alt="Banco de taller con herramientas eléctricas, brocas y accesorios ordenados"
+        width="1280"
+        height="720"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>
+        Antes de las rebajas, haz inventario: qué baterías y cargadores tienes ya en el taller.
+      </figcaption>
+    </figure>
+
+    <div class="prose">
+      <p class="lead">
+        El error más caro de enero es comprar un kit completo porque está
+        rebajado y descubrir en casa que la batería no entra en el cargador que
+        ya tenías. Las plataformas de 18V de Makita, Bosch Professional, DeWalt
+        y Einhell no son compatibles entre sí, así que la primera pregunta no es
+        cuánto baja, sino en qué carril estás.
+      </p>
+      <p>
+        Si no lo tienes claro, la{' '}
+        <a href="/herramientas-bateria/compatibilidad-baterias-18v-makita-bosch-dewalt-einhell/">guía de compatibilidad de baterías 18V</a>{' '}
+        y el{' '}
+        <a href="/herramientas/selector-ecosistema-18v/">selector de ecosistema 18V / 20V</a>{' '}
+        te dicen en cinco minutos si te conviene ampliar o empezar de cero.
+      </p>
+    </div>
+
+    <h2>Qué comprar según lo que necesitas</h2>
+    <p class="prose">
+      La tabla recoge compras habituales de enero y el momento en que tienen
+      sentido. No indicamos precios ni descuentos: cambian cada día y los verás
+      actualizados en cada ficha de Amazon.es.
+    </p>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Lo que necesitas</th>
+            <th>Por dónde empezar</th>
+            <th>Cuándo comprar</th>
+            <th>Guía completa</th>
+            <th>Ficha</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <td><strong>{r.need}</strong></td>
+                <td>{r.pick}</td>
+                <td>{r.when}</td>
+                <td><a href={r.guide}>{r.guideLabel}</a></td>
+                <td>
+                  <a href={amazonProductUrl(r.asin)} target="_blank" rel={SITE.amazonRel}>
+                    Ver en Amazon.es
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Por presupuesto</h2>
+    <div class="prose">
+      <h3>Presupuesto ajustado: un taladro que resuelva el piso</h3>
+      <p>
+        Para colgar estanterías, montar muebles y hacer agujeros de 6–8 mm en
+        ladrillo hueco doble, un 18V de gama doméstica cumple. El{' '}
+        <a href={amazonProductUrl('B08K5BDNZY')} target="_blank" rel={SITE.amazonRel}>Einhell TE-CD 18/48 Li-i</a>{' '}
+        llega en kit con batería de 2,5 Ah y cargador, así que no hay que sumar
+        nada después. En ladrillo macizo duro se fatiga antes que los modelos de
+        60 Nm, y eso conviene saberlo antes de pagar.
+      </p>
+
+      <h3>Presupuesto medio: entrar en una plataforma o ampliarla</h3>
+      <p>
+        Si vas a hacer reforma, el{' '}
+        <a href={amazonProductUrl('B0CD1279QD')} target="_blank" rel={SITE.amazonRel}>Makita DHP484RFJ</a>{' '}
+        o el{' '}
+        <a href={amazonProductUrl('B09BG48VF9')} target="_blank" rel={SITE.amazonRel}>Bosch Professional GSB 18V-28</a>{' '}
+        aguantan mejor el ladrillo macizo y el uso continuado. Compara siempre
+        kits con el mismo número de baterías. El detalle de par, percusión y
+        portabrocas está en la{' '}
+        <a href="/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/">comparativa de taladros percutores 18V</a>.
+      </p>
+      <p>
+        Si ya tienes plataforma, la compra de enero con más sentido suele ser
+        una segunda batería de tu marca:{' '}
+        <a href={amazonProductUrl('B015PVD9ME')} target="_blank" rel={SITE.amazonRel}>Makita BL1850B 5,0 Ah</a>,{' '}
+        <a href={amazonProductUrl('B07FYZFFWW')} target="_blank" rel={SITE.amazonRel}>Bosch ProCORE18V 4,0 Ah</a>,{' '}
+        <a href={amazonProductUrl('B00XEUVS8G')} target="_blank" rel={SITE.amazonRel}>DeWalt DCB184 5,0 Ah</a>{' '}
+        o{' '}
+        <a href={amazonProductUrl('B01AB2KSYE')} target="_blank" rel={SITE.amazonRel}>Einhell PXC 4,0 Ah</a>.
+        Con dos baterías trabajas con una mientras la otra carga.
+      </p>
+
+      <h3>Exterior: hidrolimpiadora antes de primavera</h3>
+      <p>
+        Terrazas con verdín, vallas y el coche agradecen una hidrolimpiadora en
+        cuanto mejora el tiempo. La{' '}
+        <a href={amazonProductUrl('B08R43WTR5')} target="_blank" rel={SITE.amazonRel}>Kärcher K 4 Power Control</a>{' '}
+        basta para un piso con terraza; la{' '}
+        <a href={amazonProductUrl('B08R441PZD')} target="_blank" rel={SITE.amazonRel}>K 5 Power Control</a>{' '}
+        da más caudal si limpias superficies grandes o un camino de entrada. Si
+        no la vas a sacar hasta abril, tampoco pasa nada por esperar a ver si
+        baja algo más. Caudal y motor, en la{' '}
+        <a href="/exterior-riego/mejores-hidrolimpiadoras-presion-hogar/">guía de hidrolimpiadoras</a>.
+      </p>
+
+      <h3>Obra en casa: nivel láser y bombín</h3>
+      <p>
+        Un nivel láser solo compensa si tienes una obra concreta por delante,
+        como una cocina nueva o un alicatado. Para colgar cuadros y baldas, el{' '}
+        <a href={amazonProductUrl('B097DQ7YPX')} target="_blank" rel={SITE.amazonRel}>Bosch Quigo verde</a>{' '}
+        de líneas cruzadas es suficiente; para replantear una habitación entera,
+        el{' '}
+        <a href={amazonProductUrl('B0B4JV5RNK')} target="_blank" rel={SITE.amazonRel}>DeWalt DCLE34031D1 3×360°</a>{' '}
+        proyecta los tres planos. Lo explicamos en la{' '}
+        <a href="/medicion-laser/mejores-niveles-laser-360-bricolaje/">guía de niveles láser</a>.
+      </p>
+      <p>
+        El bombín de la puerta no depende de la temporada, pero sí de la medida.
+        Antes de comprar un{' '}
+        <a href={amazonProductUrl('B00CDPMJ9U')} target="_blank" rel={SITE.amazonRel}>Tesa TX80</a>{' '}
+        mide el cilindro que tienes montado, o usa la{' '}
+        <a href="/herramientas/calculadora-bombin/">calculadora de bombín</a>.
+        Un cilindro rebajado que sobresale del escudo no mejora tu seguridad.
+      </p>
+    </div>
+
+    <section class="costly">
+      <h2>Qué puede esperar a primavera</h2>
+      <ul>
+        <li>
+          El programador de riego, como el{' '}
+          <a href={amazonProductUrl('B07JLVB5JP')} target="_blank" rel={SITE.amazonRel}>Gardena Programador Flex</a>,
+          si no vas a regar hasta marzo o abril. Comprarlo en enero solo tiene
+          sentido si lo tenías decidido y el precio te convence.
+        </li>
+        <li>
+          El termostato inteligente, salvo que vayas a cambiarlo ya. Primero
+          comprueba que tu caldera admite modulación: lo vemos en la{' '}
+          <a href="/eficiencia-energetica/termostatos-modulantes-opentherm-ebus-espana/">guía de termostatos modulantes</a>.
+        </li>
+        <li>
+          Una hidrolimpiadora de gama alta para una terraza pequeña. El caudal
+          extra no se nota en 10 m² de baldosa.
+        </li>
+      </ul>
+    </section>
+
+    <section class="discard">
+      <h2>Cuándo NO comprar en rebajas</h2>
+      <div class="prose">
+        <ul>
+          <li>
+            <strong>Si no sabes qué plataforma tienes:</strong> un kit rebajado de
+            otra marca acaba en un segundo cargador ocupando enchufe.
+          </li>
+          <li>
+            <strong>Si el kit viene sin batería:</strong> las versiones «solo
+            herramienta» parecen más baratas y necesitan pack y cargador aparte.
+          </li>
+          <li>
+            <strong>Si compras por el porcentaje y no por el precio:</strong> un
+            −40 % sobre un precio inflado en diciembre puede salir más caro que
+            el precio habitual de otro modelo.
+          </li>
+          <li>
+            <strong>Si no lo vas a usar en los próximos meses:</strong> una
+            batería de litio guardada un año en el trastero pierde capacidad
+            aunque no se use.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>Fichas verificadas en Amazon.es</h2>
+    <p class="prose">
+      Consulta el precio actual, lo que incluye cada caja y la disponibilidad
+      directamente en la ficha:
+    </p>
+    <AmazonCta
+      asinOrQuery="B08K5BDNZY"
+      label="Ver Einhell TE-CD 18/48 Li-i en Amazon.es"
+      range="Einhell TE-CD 18/48 Li-i · 18V Power X-Change, batería 2,5 Ah + cargador"
+    />
+    <AmazonCta
+      asinOrQuery="B0CD1279QD"
+      label="Ver Makita DHP484RFJ en Amazon.es"
+      range="Makita DHP484RFJ · 18V LXT Brushless, batería 3,0 Ah"
+    />
+    <AmazonCta
+      asinOrQuery="B09BG48VF9"
+      label="Ver Bosch Professional GSB 18V-28 en Amazon.es"
+      range="Bosch Professional GSB 18V-28 · 18V, 2 baterías 3,0 Ah y maletín"
+    />
+    <AmazonCta
+      asinOrQuery="B015PVD9ME"
+      label="Ver batería Makita BL1850B 5,0 Ah en Amazon.es"
+      range="Makita BL1850B · 18V LXT 5,0 Ah"
+    />
+    <AmazonCta
+      asinOrQuery="B08R43WTR5"
+      label="Ver Kärcher K 4 Power Control en Amazon.es"
+      range="Kärcher K 4 Power Control · 130 bar, 420 l/h"
+    />
+    <AmazonCta
+      asinOrQuery="B097DQ7YPX"
+      label="Ver Bosch Quigo verde en Amazon.es"
+      range="Bosch Quigo verde · Nivel láser de líneas cruzadas"
+    />
+    <AmazonCta
+      asinOrQuery="B00CDPMJ9U"
+      label="Ver Tesa TX80 30×40 en Amazon.es"
+      range="Tesa Assa Abloy TX80 · Cilindro 30×40 mm, leva larga"
+    />
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>

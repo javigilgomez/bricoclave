@@ -32,6 +32,8 @@ export function articleLd(opts: {
   title: string;
   description: string;
   path: string;
+  published?: string;
+  modified?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -39,8 +41,8 @@ export function articleLd(opts: {
     headline: opts.title,
     description: opts.description,
     inLanguage: SITE.lang,
-    datePublished: SITE.reviewedISO,
-    dateModified: SITE.reviewedISO,
+    datePublished: opts.published ?? SITE.reviewedISO,
+    dateModified: opts.modified ?? SITE.reviewedISO,
     author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     mainEntityOfPage: canonicalUrl(opts.path),

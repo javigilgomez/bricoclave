@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { SITE, canonicalUrl, clusters, tools } from '../config/site';
 import JsonLd from '../components/JsonLd.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { socialUrls } from '../config/social';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 
@@ -47,6 +49,7 @@ const websiteLd = {
     '@type': 'Organization',
     name: SITE.name,
     url: SITE.url,
+    sameAs: socialUrls,
   },
 };
 ---
@@ -229,6 +232,7 @@ const websiteLd = {
             Especificaciones reales, compatibilidades y normativa europea en
             España. Sin rankings de estrellas inventadas.
           </p>
+          <SocialLinks />
           <p class="footer-disclosure">
             {SITE.amazonDisclosure} Los botones a Amazon.es son enlaces de
             afiliado (publicidad).

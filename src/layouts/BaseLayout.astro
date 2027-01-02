@@ -22,7 +22,7 @@ const {
   description,
   path,
   type = 'website',
-  image = '/images/hero-taller.jpg',
+  image = '/og-default.jpg',
   jsonLd,
   published = SITE.reviewedISO,
   modified = SITE.reviewedISO,
@@ -75,6 +75,8 @@ const websiteLd = {
     {type === 'article' && <meta property="article:published_time" content={published} />}
     {type === 'article' && <meta property="article:modified_time" content={modified} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -96,7 +98,7 @@ const websiteLd = {
             <svg viewBox="0 0 64 64" fill="none">
               <polygon
                 points="32,3 58,18 58,46 32,61 6,46 6,18"
-                fill="#181D24"
+                fill="#111418"
                 stroke="#F59E0B"
                 stroke-width="3.5"
                 stroke-linejoin="round"
@@ -206,7 +208,7 @@ const websiteLd = {
               <svg viewBox="0 0 64 64" fill="none">
                 <polygon
                   points="32,3 58,18 58,46 32,61 6,46 6,18"
-                  fill="#181D24"
+                  fill="#111418"
                   stroke="#F59E0B"
                   stroke-width="3.5"
                   stroke-linejoin="round"

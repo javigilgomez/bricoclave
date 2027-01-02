@@ -21,30 +21,40 @@ type Gift = {
   asin: string;
   why: string;
   who: string;
+  img: string;
+  alt: string;
 };
 
 const under30: Gift[] = [
   {
     name: 'STANLEY Tylon 5 m × 19 mm',
     asin: 'B095CL63YJ',
+    img: 'flexometro',
+    alt: 'Dibujo de un flexómetro de 5 metros con la cinta metálica salida',
     why: 'Flexómetro de 5 metros con carcasa de doble material. Es la herramienta que se pierde o se rompe antes en cualquier casa.',
     who: 'Para quien monta muebles, cuelga cuadros o está reformando un piso.',
   },
   {
     name: 'STANLEY destornilladores de precisión, 6 piezas',
     asin: 'B002V4ULHU',
+    img: 'destornilladores-precision',
+    alt: 'Dibujo de seis destornilladores de precisión colocados en su soporte',
     why: 'Puntas pequeñas para gafas, enchufes, mandos y juguetes. Ocupa poco y se usa más de lo que parece.',
     who: 'Para quien arregla cosas pequeñas en casa y nunca encuentra el destornillador fino.',
   },
   {
     name: 'STANLEY caja de herramientas One-Touch 16"',
     asin: 'B0051HE79C',
+    img: 'caja-herramientas',
+    alt: 'Dibujo de una caja de herramientas de plástico con asa y cierre',
     why: 'Caja de plástico con bandeja extraíble y cierre de una mano, para tener el juego básico recogido en un sitio.',
     who: 'Para quien guarda las herramientas en un cajón de la cocina o en una bolsa.',
   },
   {
     name: 'STANLEY juego de destornilladores de 34 piezas',
     asin: 'B00LUPJ01O',
+    img: 'juego-destornilladores',
+    alt: 'Dibujo de un estuche abierto con varios destornilladores ordenados',
     why: 'Trece destornilladores Phillips, planos y Torx, más veinte puntas y uno de precisión, en un estuche.',
     who: 'Para quien se muda o monta su primer piso y todavía no tiene un juego decente.',
   },
@@ -54,18 +64,24 @@ const under50: Gift[] = [
   {
     name: 'STANLEY martillo de carpintero FMHT1-51278',
     asin: 'B00HQM6FT0',
+    img: 'martillo',
+    alt: 'Dibujo de un martillo de carpintero con mango de madera y uña',
     why: 'Martillo de uña para clavar y sacar clavos. Una herramienta de toda la vida que dura años.',
     who: 'Para quien tiene terraza, trastero o hace arreglos de madera.',
   },
   {
     name: 'Juego de 11 llaves combinadas, 6–19 mm',
     asin: 'B08739GL1Y',
+    img: 'llaves-combinadas',
+    alt: 'Dibujo de varias llaves combinadas abiertas en abanico',
     why: 'Llaves de 6 a 19 mm para apretar tuercas de muebles, bicis o grifos. Cada una tiene boca fija y estrella.',
     who: 'Para quien mantiene la bici, la moto o hace bricolaje de fontanería sencilla.',
   },
   {
     name: 'Bosch detector Truvo 2.ª generación',
     asin: 'B0CFVVN65B',
+    img: 'detector-pared',
+    alt: 'Dibujo de un detector de cables y metal apoyado sobre una pared',
     why: 'Detecta cables con tensión y metal en la pared con un solo botón. Evita taladrar donde pasa un cable.',
     who: 'Para quien cuelga muebles de cocina, estanterías o el televisor en paredes que no conoce.',
   },
@@ -75,12 +91,16 @@ const from50: Gift[] = [
   {
     name: 'Bosch Quigo verde con pinza MM 2',
     asin: 'B097DQ7YPX',
+    img: 'nivel-laser',
+    alt: 'Dibujo de un nivel láser de líneas cruzadas con haz verde y pinza',
     why: 'Nivel láser de líneas cruzadas con haz verde, más visible que el rojo en interiores luminosos. La pinza sujeta el láser a una estantería o un listón.',
     who: 'Para quien va a alicatar, montar una cocina o alinear baldas en varias habitaciones.',
   },
   {
     name: 'Bosch Professional GSR 12V-15 (2 baterías, cargador y 39 accesorios)',
     asin: 'B015WGDX6E',
+    img: 'atornillador',
+    alt: 'Dibujo de un atornillador a batería de 12V con su punta',
     why: 'Atornillador compacto de 12V con dos baterías de 2,0 Ah, cargador y juego de accesorios en bolsa. Pesa menos que un 18V y basta para muebles, tarima y madera.',
     who: 'Para quien monta muebles a menudo y quiere dejar el destornillador manual.',
   },
@@ -106,7 +126,7 @@ const faqs = [
   title={title}
   description={description}
   path={path}
-  image="/images/hero-taller.jpg"
+  image="/images/reyes/hero-reyes.jpg"
   type="article"
   published="2027-01-02"
   modified="2027-01-02"
@@ -116,6 +136,22 @@ const faqs = [
   <article class="reyes">
     <p class="kicker">Regalos de Reyes · Última hora</p>
     <h1>Regalos de Reyes de bricolaje de última hora</h1>
+
+    <figure class="article-cover reyes-hero">
+      <picture>
+        <source srcset="/images/reyes/hero-reyes.webp" type="image/webp" />
+        <img
+          src="/images/reyes/hero-reyes.jpg"
+          alt="Regalo envuelto en papel kraft con lazo naranja sobre un banco de taller, junto a un martillo, un flexómetro, dos destornilladores y una caja de herramientas"
+          width="1280"
+          height="720"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>Herramientas manuales ordenadas en el banco: los regalos que más se usan suelen ser los más sencillos.</figcaption>
+    </figure>
 
     <section class="note reyes-lead" id="eleccion-rapida">
       <p>
@@ -154,10 +190,19 @@ const faqs = [
     </div>
 
     <section class="reyes-group" id="menos-de-30">
-      <h2>Menos de 30 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 30 €</h2>
       <ul class="reyes-list">
         {under30.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3>
               <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
             </h3>
@@ -170,10 +215,19 @@ const faqs = [
     </section>
 
     <section class="reyes-group" id="menos-de-50">
-      <h2>Menos de 50 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 50 €</h2>
       <ul class="reyes-list">
         {under50.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3>
               <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
             </h3>
@@ -186,10 +240,19 @@ const faqs = [
     </section>
 
     <section class="reyes-group" id="de-50-a-150">
-      <h2>De 50 a 150 €</h2>
+      <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />De 50 a 150 €</h2>
       <ul class="reyes-list">
         {from50.map((g) => (
           <li class="reyes-item">
+            <img
+              class="reyes-dibujo"
+              src={'/images/reyes/' + g.img + '.webp'}
+              alt={g.alt}
+              width="600"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
             <h3>
               <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
             </h3>
@@ -206,17 +269,6 @@ const faqs = [
       </p>
     </section>
 
-    <figure class="article-cover">
-      <img
-        src="/images/hero-taller.jpg"
-        alt="Banco de taller con herramientas eléctricas, brocas y accesorios ordenados"
-        width="1280"
-        height="720"
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>Herramientas manuales ordenadas en el banco: los regalos que más se usan suelen ser los más sencillos.</figcaption>
-    </figure>
 
     <section class="discard">
       <h2>Qué evitar al regalar herramienta</h2>
@@ -296,5 +348,28 @@ const faqs = [
     .reyes-list {
       grid-template-columns: 1fr 1fr;
     }
+  }
+  .reyes-hero {
+    margin: 0.6rem 0 1.2rem;
+  }
+  .reyes-h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .reyes-badge {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .reyes-dibujo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 2px);
+    margin: 0 0 0.8rem;
+    background: #f8fafc;
   }
 </style>

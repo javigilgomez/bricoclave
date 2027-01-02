@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CylinderDiagram from '../../components/CylinderDiagram.astro';
 import AmazonCta from '../../components/AmazonCta.astro';
 import { breadcrumbLd } from '../../lib/schema';
+import { canonicalUrl } from '../../config/site';
 
 const path = '/seguridad-hogar/';
 const crumbs = [
@@ -13,10 +14,18 @@ const crumbs = [
 ---
 
 <BaseLayout
+  footerDate="2 de enero de 2027"
   title="Seguridad del hogar: bombines y escudos"
   description="Cerrajería antibumping en España: bombín de perfil europeo, medida A×B, escudo y lo que de verdad reduce el riesgo de rotura o bumping."
   path={path}
-  jsonLd={breadcrumbLd(crumbs)}
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Seguridad del hogar: bombines y escudos',
+    url: canonicalUrl(path),
+    inLanguage: 'es-ES',
+    dateModified: '2027-01-02',
+  }, breadcrumbLd(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
   <p class="kicker">Área 02 · Cerrajería</p>
@@ -27,7 +36,7 @@ const crumbs = [
     la cota. Después el grado de seguridad.
   </p>
   <p class="meta-row">
-    <span>Revisado: diciembre 2026</span>
+    <span>Actualizado: 2 de enero de 2027</span>
     <span>Perfil europeo · EN 1303</span>
   </p>
 
@@ -66,8 +75,14 @@ const crumbs = [
     </a>
   </div>
 
+  <p class="prose">
+    El Tesa Assa Abloy TX80 de este enlace mide 30×40 mm (comprueba el orden
+    exterior × interior en tu puerta). Amazon ofrece otras medidas de este
+    cilindro: elige la tuya antes de añadirlo al carrito.
+  </p>
   <AmazonCta
-    query="bombin antibumping perfil europeo"
-    range="cilindros y escudos de seguridad, según medida y grado"
+    asinOrQuery="B00CDPMJ9U"
+    label="Ver Tesa TX80 30×40 en Amazon.es"
+    range="Tesa Assa Abloy TX80 · perfil europeo 30×40 mm, antibumping y antitaladro"
   />
 </BaseLayout>

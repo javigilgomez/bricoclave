@@ -3,22 +3,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CylinderDiagram from '../../components/CylinderDiagram.astro';
 import AmazonCta from '../../components/AmazonCta.astro';
-import { SITE, amazonSearchUrl } from '../../config/site';
+import { SITE, amazonProductUrl } from '../../config/site';
 import { breadcrumbLd } from '../../lib/schema';
+import { canonicalUrl } from '../../config/site';
 
 const path = '/herramientas/calculadora-bombin/';
 const crumbs = [
   { href: '/', label: 'Inicio' },
   { href: path, label: 'Calculadora de bombín' },
 ];
-const searchBase = amazonSearchUrl('bombin perfil europeo');
+const defaultCylinder = amazonProductUrl('B00CDPMJ9U');
+const cylinders: Record<string, string> = {
+  '30×40': defaultCylinder,
+  '35×40': amazonProductUrl('B01MTFPKVX'),
+};
 ---
 
 <BaseLayout
+  footerDate="2 de enero de 2027"
   title="Calculadora de medida de bombín europeo"
   description="Calcula la medida de un bombín de perfil europeo: grosor de puerta, cotas interior y exterior y tipo de escudo. Resultado tipo 30x40 o 35x45."
   path={path}
-  jsonLd={breadcrumbLd(crumbs)}
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Calculadora de medida de bombín europeo',
+    url: canonicalUrl(path),
+    inLanguage: 'es-ES',
+    dateModified: '2027-01-02',
+  }, breadcrumbLd(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
   <p class="kicker">Herramienta de banco · cotas en mm</p>
@@ -28,7 +41,7 @@ const searchBase = amazonSearchUrl('bombin perfil europeo');
     siempre exterior × interior. Un 30×40 no es un 40×30.
   </p>
   <p class="meta-row">
-    <span>Revisado: {SITE.reviewedLabel}</span>
+    <span>Actualizado: 2 de enero de 2027</span>
     <span>Saltos de 5 mm · mínimo habitual 30 mm por lado</span>
   </p>
 
@@ -103,9 +116,17 @@ const searchBase = amazonSearchUrl('bombin perfil europeo');
     </p>
   </div>
 
-  <AmazonCta query="bombin perfil europeo" range="cilindros según la medida calculada" />
+    <p class="prose">
+    El enlace siguiente lleva al Tesa TX80 de 30×40 mm. Si tu puerta necesita
+    otra medida, selecciónala en Amazon antes de comprarlo.
+  </p>
+  <AmazonCta
+    asinOrQuery="B00CDPMJ9U"
+    label="Ver Tesa TX80 30×40 en Amazon.es"
+    range="Tesa Assa Abloy TX80 · perfil europeo 30×40 mm, antibumping"
+  />
 
-  <script define:vars={{ searchBase, amazonRel: SITE.amazonRel }}>
+  <script define:vars={{ cylinders, defaultCylinder, amazonRel: SITE.amazonRel }}>
     const form = document.getElementById('bombin-form');
     const result = document.getElementById('bombin-result');
 
@@ -159,9 +180,14 @@ const searchBase = amazonSearchUrl('bombin perfil europeo');
       }
 
       const medida = `${sideA}×${sideB}`;
-      const query = `bombin perfil europeo ${sideA}x${sideB}`;
-      const url = new URL(searchBase);
-      url.searchParams.set('k', query);
+      const exactUrl = cylinders[medida];
+      const cylinderUrl = exactUrl || defaultCylinder;
+      const cylinderLabel = exactUrl
+        ? `Ver Tesa TX80 ${medida} en Amazon.es`
+        : 'Ver Tesa TX80 y otras medidas en Amazon.es';
+      const cylinderNote = exactUrl
+        ? `La ficha corresponde a la medida ${sideA}x${sideB}. Comprueba también la leva.`
+        : `Este enlace abre el Tesa TX80 de 30x40 mm. Selecciona exactamente ${sideA}x${sideB} en la ficha; si no está disponible, no lo compres.`;
 
       if (grosor > 0) {
         const suma = sideA + sideB;
@@ -180,8 +206,8 @@ const searchBase = amazonSearchUrl('bombin perfil europeo');
         <p>Exterior ${sideA} mm · interior ${sideB} mm · total ${sideA + sideB} mm.</p>
         <p>${notes.join(' ')}</p>
         <p class="cta">
-          <a href="${url.toString()}" rel="${amazonRel}" target="_blank">Ver precio actual en Amazon.es</a>
-          <small>Publicidad · enlace de afiliado. Busca exactamente ${sideA}x${sideB}.</small>
+          <a href="${cylinderUrl}" rel="${amazonRel}" target="_blank">${cylinderLabel}</a>
+          <small>Publicidad · enlace de afiliado. ${cylinderNote}</small>
         </p>
       `;
     });

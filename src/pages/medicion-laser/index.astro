@@ -3,59 +3,93 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AmazonCta from '../../components/AmazonCta.astro';
 import { breadcrumbLd } from '../../lib/schema';
+import { canonicalUrl } from '../../config/site';
 
 const path = '/medicion-laser/';
+const title = "Medición láser: niveles y diagnóstico";
+const description = "Niveles láser para bricolaje en España: líneas cruzadas o 360, haz verde o rojo, precisión en mm/m, autonivelación e índice IP.";
+const modified = '2027-01-02';
 const crumbs = [
   { href: '/', label: 'Inicio' },
-  { href: path, label: 'Medición láser' },
+  { href: path, label: "Medición láser" },
 ];
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonicalUrl(path),
+  inLanguage: 'es-ES',
+  dateModified: modified,
+};
 ---
 
 <BaseLayout
-  title="Medición láser: niveles y diagnóstico"
-  description="Niveles láser para bricolaje en España: líneas cruzadas o 360, haz verde o rojo, precisión en mm/m, autonivelación e índice IP."
+  footerDate="2 de enero de 2027"
+  title={title}
+  description={description}
   path={path}
-  jsonLd={breadcrumbLd(crumbs)}
+  jsonLd={[pageLd, breadcrumbLd(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
   <p class="kicker">Área 04 · Cotas</p>
-  <h1>Un láser no nivela la pared. Solo te dice cuánto se tuerce.</h1>
+  <h1>Niveles láser para colgar muebles, alicatar y montar techos</h1>
   <p class="dek">
-    Para colgar una cocina en un piso suele bastar un cruzado bien
-    autonivelado. El 360 entra cuando necesitas la misma cota en las cuatro
-    paredes sin ir moviendo el trípode a ojo.
+    Antes de marcar la pared, enciende el láser y recorre de punta a punta la
+    línea horizontal. En pisos viejos es normal encontrar suelos con pendiente
+    o falsos techos descuadrados; decide de antemano a qué referencia te vas a
+    ajustar, porque un mueble perfectamente nivelado puede dejar una cuña
+    visible contra el suelo.
   </p>
   <p class="meta-row">
-    <span>Revisado: diciembre 2026</span>
+    <span>Actualizado: 2 de enero de 2027</span>
     <span>Clase 2 · mm/m · IP</span>
   </p>
 
   <div class="prose">
+    <h2>Qué nivel comprar según el trabajo</h2>
     <p>
-      Mira tres números antes que el color del maletín: precisión (por ejemplo
-      ±0,3 mm/m), rango de autonivelación (típicamente ±3° o ±4°) y si el
-      fabricante declara alcance con receptor. El haz verde se ve mejor a
-      plena luz; consume más y no corrige una mala base.
+      Para una balda o un cuadro basta el nivel de burbuja. El cruzado compensa
+      cuando alicatas un frente de cocina o montas los muebles altos de una
+      sola pared. Si tienes que llevar la misma altura por toda la habitación,
+      como en un techo de pladur, ahí sí se nota un 360°.
     </p>
     <p>
-      Un láser de clase 2 no es un juguete para apuntar a los ojos. En obra
-      con sol directo, el receptor deja de ser un extra.
+      En la ficha, fíjate en la precisión: ±0,3 mm/m equivalen a ±1,2 mm a cuatro
+      metros. Comprueba también el margen de autonivelación, normalmente de
+      ±3° o ±4°. Si fuera de ese margen el aparato parpadea o se apaga, mejor,
+      porque así sabes que la línea ya no vale.
+    </p>
+    <p>
+      El Bosch Quigo verde que enlazamos abajo es un cruzado para interiores,
+      con precisión declarada de ±0,6 mm/m y pinza para sujetarlo. Para trabajos
+      que exijan menos tolerancia, o para una habitación completa, compara en la
+      guía con el DeWalt 3×360°, que usa batería DeWalt 18V XR.
+    </p>
+    <h2>Uso en obra y cuándo sobra</h2>
+    <p>
+      Al sol, ni el haz verde se distingue bien; para exteriores necesitas un
+      láser compatible con receptor. Si vas a cortar o lijar con el aparato
+      encendido, busca protección IP54 o superior contra el polvo. Y aunque sea
+      de clase 2, apágalo o cambia su posición si la línea pasa a la altura de
+      los ojos de alguien.
     </p>
   </div>
 
-  <h2>Guía pilar</h2>
+  <h2>Guía de compra · Niveles láser</h2>
   <div class="cluster-index">
     <a class="cluster-row" href="/medicion-laser/mejores-niveles-laser-360-bricolaje/">
       <span class="cluster-code">01</span>
       <span>
         <p class="cluster-title">Niveles láser 360 para bricolaje</p>
-        <p>Especificaciones que importan, matriz de uso y lo que descartamos.</p>
+        <p>Tabla de precisión, alimentación y alcance, y qué modelos dejamos fuera.</p>
       </span>
     </a>
   </div>
 
   <AmazonCta
-    query="nivel laser 360 autonivelante"
-    range="niveles de líneas y 360, según alcance y color de haz"
+    asinOrQuery="B097DQ7YPX"
+    label="Ver Bosch Quigo verde en Amazon.es"
+    range="Bosch Quigo verde · líneas cruzadas, ±0,6 mm/m, pinza MM 2"
   />
 </BaseLayout>

@@ -3,71 +3,97 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AmazonCta from '../../components/AmazonCta.astro';
 import { breadcrumbLd } from '../../lib/schema';
+import { canonicalUrl } from '../../config/site';
 
 const path = '/eficiencia-energetica/';
+const title = "Eficiencia energética: termostatos y caldera";
+const description = "Termostatos modulantes en España: OpenTherm, eBUS y EMS. Comprueba qué protocolo admite tu caldera antes de cambiar el termostato.";
+const modified = '2027-01-02';
 const crumbs = [
   { href: '/', label: 'Inicio' },
-  { href: path, label: 'Eficiencia energética' },
+  { href: path, label: "Eficiencia energética" },
 ];
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonicalUrl(path),
+  inLanguage: 'es-ES',
+  dateModified: modified,
+};
 ---
 
 <BaseLayout
-  title="Eficiencia energética: termostatos y caldera"
-  description="Termostatos modulantes en España: OpenTherm, eBUS y EMS. Cómo no perder la condensación de la caldera por conectar un termostato solo en on/off."
+  footerDate="2 de enero de 2027"
+  title={title}
+  description={description}
   path={path}
-  jsonLd={breadcrumbLd(crumbs)}
+  jsonLd={[pageLd, breadcrumbLd(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
   <p class="kicker">Área 03 · Calor y agua</p>
-  <h1>Primero el protocolo. Después el wifi.</h1>
+  <h1>Termostatos para caldera: comprueba el protocolo antes de comprar</h1>
   <p class="dek">
-    Un termostato bonito conectado como un interruptor deja a la caldera
-    decidiendo sola a qué potencia quemar. En una condensación, eso se nota
-    en el retorno y en los arranques.
+    Busca el modelo exacto de tu caldera en la placa de características y abre
+    su manual de instalación. En el apartado de conexión del termostato verás
+    si admite solo un contacto de encendido y apagado o también un bus de
+    comunicación. Con esos dos datos ya puedes descartar la mayoría de
+    termostatos incompatibles.
   </p>
   <p class="meta-row">
-    <span>Revisado: diciembre 2026</span>
+    <span>Actualizado: 2 de enero de 2027</span>
     <span>OpenTherm · eBUS · EMS</span>
   </p>
 
   <div class="prose">
+    <h2>Qué conexión tiene cada caldera</h2>
+    <ul>
+      <li>Un contacto libre de tensión enciende y para la caldera. Muchos termostatos wifi funcionan así por defecto.</li>
+      <li>OpenTherm usa dos hilos para enviar a la caldera la temperatura de impulsión que necesita; la caldera tiene que ser compatible.</li>
+      <li>Vaillant y Saunier Duval suelen trabajar con eBUS. Para conectar un termostato OpenTherm a algunas de estas calderas hace falta un adaptador, como el VR 33 de Vaillant.</li>
+      <li>Bosch y Junkers utilizan EMS en buena parte de sus calderas, aunque conviene confirmarlo con el modelo concreto.</li>
+    </ul>
     <p>
-      En España conviven tres conversaciones distintas entre termostato y
-      caldera. El contacto libre de tensión solo dice «enciende» o «para».
-      OpenTherm es un protocolo abierto de dos hilos que pide una temperatura
-      de impulsión. Vaillant y Saunier Duval hablan eBUS; Bosch y Junkers, EMS.
-      Un termostato OpenTherm no entiende eBUS salvo que haya un módulo
-      intermedio, como el VR 33 de Vaillant.
+      Si una caldera de condensación recibe solo órdenes de encendido y apagado,
+      puede arrancar muchas veces en ratos cortos. Con un termostato modulante
+      compatible, la caldera ajusta la temperatura del agua de forma gradual.
+    </p>
+
+    <h2>Si la casa no calienta o el agua sale a trompicones</h2>
+    <p>
+      Mira primero el manómetro de la caldera y purga los radiadores que estén
+      fríos por arriba. Unos altibajos en el agua caliente del grifo suelen
+      venir de la presión, de un filtro sucio o del vaso de expansión; cambiar
+      el termostato no lo arregla.
     </p>
     <p>
-      El RITE y el instalador habilitado siguen mandando cuando hay que tocar
-      la caldera. Aquí te damos el criterio para no comprar el aparato
-      equivocado; no sustituimos la puesta en marcha.
+      Si tu termostato actual regula bien la temperatura, puedes quedarte con
+      él. Para abrir la caldera o cambiar su cableado interno, llama a un
+      instalador habilitado; la instalación de calefacción está sujeta al RITE.
+    </p>
+    <h2>Ahorradores de agua</h2>
+    <p>
+      En los grifos, un aireador es un cambio sencillo. Mide la rosca antes de
+      comprarlo y comprueba que no reduce demasiado el caudal: algunas calderas
+      necesitan un mínimo para detectar que has abierto el agua caliente.
     </p>
   </div>
 
-  <h2>Guía pilar</h2>
+  <h2>Guía de compra · Termostatos modulantes</h2>
   <div class="cluster-index">
     <a class="cluster-row" href="/eficiencia-energetica/termostatos-modulantes-opentherm-ebus-espana/">
       <span class="cluster-code">01</span>
       <span>
         <p class="cluster-title">Termostatos modulantes OpenTherm y eBUS</p>
-        <p>Tabla de protocolos, qué mirar en el manual de instalación y cuándo no cambiar nada.</p>
+        <p>Compatibilidad por fabricante y casos en los que conviene mantener el termostato que tienes.</p>
       </span>
     </a>
   </div>
 
-  <h2>Fontanería técnica, sin inventar milagros</h2>
-  <div class="prose">
-    <p>
-      Un reductor de caudal o un aireador bien elegido ahorra más agua que
-      muchos gadgets. Si la caldera da agua irregular, mira primero presión,
-      filtro y vaso de expansión antes de culpar al termostato.
-    </p>
-  </div>
-
   <AmazonCta
-    query="termostato OpenTherm caldera"
-    range="termostatos modulantes y de fabricante, según protocolo"
+    asinOrQuery="B0H2MF6S5R"
+    label="Ver tado° Termostato Cableado X en Amazon.es"
+    range="tado° Termostato Cableado X · kit de inicio con Bridge X; conexión por relé u OpenTherm"
   />
 </BaseLayout>

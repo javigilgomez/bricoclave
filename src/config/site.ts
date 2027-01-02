@@ -94,6 +94,17 @@ export const guides = [
     dek: 'Compras de bricolaje ordenadas por presupuesto y por la plataforma 18V que ya tienes, con lo que puede esperar a primavera.',
   },
   {
+    href: '/rebajas-enero/regalos-reyes-bricolaje/',
+    cluster: '/rebajas-enero/',
+    category: 'Regalos de Reyes',
+    readTime: '6 min',
+    specTag: 'Por presupuesto · Última hora · Reyes 2027',
+    image: '/images/hero-taller.jpg',
+    imageAlt: 'Banco de taller con herramientas eléctricas, brocas y accesorios ordenados',
+    title: 'Regalos de Reyes de bricolaje de última hora, por presupuesto',
+    dek: 'Flexómetro, destornilladores, detector de pared, atornillador y nivel láser para regalar a quien hace bricolaje, con para quién es cada uno.',
+  },
+  {
     href: '/herramientas-bateria/mejores-taladros-percutores-18v-ladrillo-hormigon/',
     cluster: '/herramientas-bateria/',
     category: 'Herramientas a batería',

@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AmazonCta from '../../components/AmazonCta.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, amazonProductUrl } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const path = '/rebajas-enero/regalos-reyes-bricolaje/';
+const title = 'Regalos de Reyes de bricolaje de última hora, por presupuesto';
+const description =
+  'Ideas de regalo de Reyes para quien hace bricolaje: flexómetro, destornilladores, caja de herramientas, detector de pared, atornillador y nivel láser, ordenados por presupuesto y con para quién es cada uno.';
+
+const crumbs = [
+  { href: '/', label: 'Inicio' },
+  { href: path, label: 'Regalos de Reyes' },
+];
+
+type Gift = {
+  name: string;
+  asin: string;
+  why: string;
+  who: string;
+};
+
+const under30: Gift[] = [
+  {
+    name: 'STANLEY Tylon 5 m × 19 mm',
+    asin: 'B095CL63YJ',
+    why: 'Flexómetro de 5 metros con carcasa de doble material. Es la herramienta que se pierde o se rompe antes en cualquier casa.',
+    who: 'Para quien monta muebles, cuelga cuadros o está reformando un piso.',
+  },
+  {
+    name: 'STANLEY destornilladores de precisión, 6 piezas',
+    asin: 'B002V4ULHU',
+    why: 'Puntas pequeñas para gafas, enchufes, mandos y juguetes. Ocupa poco y se usa más de lo que parece.',
+    who: 'Para quien arregla cosas pequeñas en casa y nunca encuentra el destornillador fino.',
+  },
+  {
+    name: 'STANLEY caja de herramientas One-Touch 16"',
+    asin: 'B0051HE79C',
+    why: 'Caja de plástico con bandeja extraíble y cierre de una mano, para tener el juego básico recogido en un sitio.',
+    who: 'Para quien guarda las herramientas en un cajón de la cocina o en una bolsa.',
+  },
+  {
+    name: 'STANLEY juego de destornilladores de 34 piezas',
+    asin: 'B00LUPJ01O',
+    why: 'Trece destornilladores Phillips, planos y Torx, más veinte puntas y uno de precisión, en un estuche.',
+    who: 'Para quien se muda o monta su primer piso y todavía no tiene un juego decente.',
+  },
+];
+
+const under50: Gift[] = [
+  {
+    name: 'STANLEY martillo de carpintero FMHT1-51278',
+    asin: 'B00HQM6FT0',
+    why: 'Martillo de uña para clavar y sacar clavos. Una herramienta de toda la vida que dura años.',
+    who: 'Para quien tiene terraza, trastero o hace arreglos de madera.',
+  },
+  {
+    name: 'Juego de 11 llaves combinadas, 6–19 mm',
+    asin: 'B08739GL1Y',
+    why: 'Llaves de 6 a 19 mm para apretar tuercas de muebles, bicis o grifos. Cada una tiene boca fija y estrella.',
+    who: 'Para quien mantiene la bici, la moto o hace bricolaje de fontanería sencilla.',
+  },
+  {
+    name: 'Bosch detector Truvo 2.ª generación',
+    asin: 'B0CFVVN65B',
+    why: 'Detecta cables con tensión y metal en la pared con un solo botón. Evita taladrar donde pasa un cable.',
+    who: 'Para quien cuelga muebles de cocina, estanterías o el televisor en paredes que no conoce.',
+  },
+];
+
+const from50: Gift[] = [
+  {
+    name: 'Bosch Quigo verde con pinza MM 2',
+    asin: 'B097DQ7YPX',
+    why: 'Nivel láser de líneas cruzadas con haz verde, más visible que el rojo en interiores luminosos. La pinza sujeta el láser a una estantería o un listón.',
+    who: 'Para quien va a alicatar, montar una cocina o alinear baldas en varias habitaciones.',
+  },
+  {
+    name: 'Bosch Professional GSR 12V-15 (2 baterías, cargador y 39 accesorios)',
+    asin: 'B015WGDX6E',
+    why: 'Atornillador compacto de 12V con dos baterías de 2,0 Ah, cargador y juego de accesorios en bolsa. Pesa menos que un 18V y basta para muebles, tarima y madera.',
+    who: 'Para quien monta muebles a menudo y quiere dejar el destornillador manual.',
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Qué regalo de bricolaje sirve si no sé qué herramientas tiene ya?',
+    a: 'Las herramientas manuales básicas rara vez sobran: un flexómetro, un juego de destornilladores o una caja para guardarlas se usan aunque ya tenga otras. Si sabes que tiene taladro a batería, pregunta la marca antes de regalar baterías o accesorios, porque las plataformas de 18V no son compatibles entre sí.',
+  },
+  {
+    q: '¿Llega a tiempo para Reyes si lo pido estos días?',
+    a: 'Depende del vendedor, del producto y de tu dirección, y la fecha cambia de un día para otro. Mira la fecha de entrega que muestra la ficha de Amazon.es antes de pagar y, si no llega antes del 6 de enero, elige otra opción o una tarjeta regalo.',
+  },
+  {
+    q: '¿Puedo regalar un taladro a batería sin saber la marca que usa?',
+    a: 'Mejor no, salvo que empiece de cero. Si ya tiene herramientas de una marca, una batería o un accesorio de otra le obliga a tener dos cargadores. Un atornillador de 12V con sus propias baterías, como el Bosch GSR 12V-15, funciona aparte y no depende de esa compatibilidad.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  image="/images/hero-taller.jpg"
+  type="article"
+  published="2027-01-02"
+  modified="2027-01-02"
+  jsonLd={[articleLd({ title, description, path, published: '2027-01-02', modified: '2027-01-02' }), breadcrumbLd(crumbs), faqLd(faqs)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="reyes">
+    <p class="kicker">Regalos de Reyes · Última hora</p>
+    <h1>Regalos de Reyes de bricolaje de última hora</h1>
+
+    <section class="note reyes-lead" id="eleccion-rapida">
+      <p>
+        <strong>Si tienes que acertar sin preguntar:</strong> el juego de
+        destornilladores STANLEY de 34 piezas sirve a casi cualquiera que tenga
+        herramientas en casa, cabe en un cajón y se usa desde el primer día.
+      </p>
+      <AmazonCta
+        asinOrQuery="B00LUPJ01O"
+        label="Ver STANLEY 34 piezas en Amazon.es"
+      />
+      <p class="reyes-delivery">
+        <strong>Comprueba la fecha de entrega en Amazon antes de comprar.</strong>
+        Reyes es el martes 6 de enero.
+      </p>
+      <nav class="reyes-jump" aria-label="Ir a un presupuesto">
+        <a href="#menos-de-30">Menos de 30 €</a>
+        <a href="#menos-de-50">Menos de 50 €</a>
+        <a href="#de-50-a-150">De 50 a 150 €</a>
+      </nav>
+    </section>
+
+    <div class="prose">
+      <p class="lead">
+        Un buen regalo de bricolaje se usa la semana siguiente, no se queda en
+        la caja. Por eso aquí hay herramientas manuales y aparatos sencillos que
+        resuelven tareas concretas, ordenados por lo que cuestan. Los tramos
+        salen del precio que mostraba cada ficha de Amazon.es el 2 de enero de
+        2027; pueden cambiar, así que confírmalo en la ficha.
+      </p>
+      <p>
+        Si además estás pensando en comprar herramienta para ti en las rebajas,
+        mira la{' '}
+        <a href="/rebajas-enero/que-herramientas-comprar-rebajas-enero/">guía de rebajas de enero</a>.
+      </p>
+    </div>
+
+    <section class="reyes-group" id="menos-de-30">
+      <h2>Menos de 30 €</h2>
+      <ul class="reyes-list">
+        {under30.map((g) => (
+          <li class="reyes-item">
+            <h3>
+              <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
+            </h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <AmazonCta asinOrQuery={g.asin} label={`Ver ${g.name} en Amazon.es`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="reyes-group" id="menos-de-50">
+      <h2>Menos de 50 €</h2>
+      <ul class="reyes-list">
+        {under50.map((g) => (
+          <li class="reyes-item">
+            <h3>
+              <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
+            </h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <AmazonCta asinOrQuery={g.asin} label={`Ver ${g.name} en Amazon.es`} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="reyes-group" id="de-50-a-150">
+      <h2>De 50 a 150 €</h2>
+      <ul class="reyes-list">
+        {from50.map((g) => (
+          <li class="reyes-item">
+            <h3>
+              <a href={amazonProductUrl(g.asin)} target="_blank" rel={SITE.amazonRel}>{g.name}</a>
+            </h3>
+            <p>{g.why}</p>
+            <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+            <AmazonCta asinOrQuery={g.asin} label={`Ver ${g.name} en Amazon.es`} />
+          </li>
+        ))}
+      </ul>
+      <p class="prose">
+        Antes de regalar un nivel láser, mira qué incluye la caja y para qué
+        trabajo lo va a usar en la{' '}
+        <a href="/medicion-laser/mejores-niveles-laser-360-bricolaje/">guía de niveles láser</a>.
+      </p>
+    </section>
+
+    <figure class="article-cover">
+      <img
+        src="/images/hero-taller.jpg"
+        alt="Banco de taller con herramientas eléctricas, brocas y accesorios ordenados"
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Herramientas manuales ordenadas en el banco: los regalos que más se usan suelen ser los más sencillos.</figcaption>
+    </figure>
+
+    <section class="discard">
+      <h2>Qué evitar al regalar herramienta</h2>
+      <ul>
+        <li>
+          <strong>Baterías o cargadores de otra marca:</strong> Makita, Bosch,
+          DeWalt y Einhell tienen sistemas de 18V distintos. Si no sabes cuál
+          tiene, no regales baterías.
+        </li>
+        <li>
+          <strong>Kits «solo herramienta»:</strong> algunos taladros se venden
+          sin batería ni cargador. Lee qué incluye la caja antes de comprar.
+        </li>
+        <li>
+          <strong>Maletines con muchas piezas de poca calidad:</strong> un juego
+          corto de una marca conocida suele durar más que uno de cien piezas sin
+          marca.
+        </li>
+      </ul>
+    </section>
+
+    <Faq items={faqs} />
+  </article>
+</BaseLayout>
+
+<style>
+  .reyes h1 {
+    font-size: clamp(1.7rem, 6.4vw, 2.6rem);
+    margin-bottom: 0.8rem;
+  }
+  .reyes-lead {
+    margin-top: 0.4rem;
+  }
+  .reyes-delivery {
+    margin: 0.6rem 0 0;
+    font-size: 0.95rem;
+  }
+  .reyes-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .reyes-jump a {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .reyes-group {
+    margin-top: 2rem;
+    scroll-margin-top: 5rem;
+  }
+  .reyes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .reyes-item {
+    border: 1px solid var(--slate-200);
+    border-top: 4px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem 0.4rem;
+    background: #fff;
+  }
+  .reyes-item h3 {
+    margin: 0 0 0.4rem;
+  }
+  .reyes-who {
+    font-size: 0.95rem;
+  }
+  @media (min-width: 820px) {
+    .reyes-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
